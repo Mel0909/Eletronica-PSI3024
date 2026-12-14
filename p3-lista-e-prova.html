@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P3 — Lista 3 e Prova 2025</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EFF1EC;
+  --surface:#FBFCF9;
+  --tint:rgba(28,110,99,.055);
+  --ink:#14272F;
+  --ink-soft:#5A6F77;
+  --verdigris:#1C6E63;
+  --copper:#A9521A;
+  --rule:rgba(20,39,47,.14);
+  --rule-strong:rgba(20,39,47,.3);
+  --grid-a:rgba(28,110,99,.05);
+  --grid-b:rgba(28,110,99,.1);
+  --off:#A9B4B5;--off-bg:#E8ECE9;--hot-bg:#F6E7DC;--chip-bg:#E0EEEA;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1719;--surface:#162124;--tint:rgba(93,184,169,.07);
+    --ink:#E2EAE6;--ink-soft:#9AAEAF;--verdigris:#5DB8A9;--copper:#E39462;
+    --rule:rgba(226,234,230,.13);--rule-strong:rgba(226,234,230,.28);
+    --grid-a:rgba(93,184,169,.04);--grid-b:rgba(93,184,169,.08);
+    --off:#4E5E61;--off-bg:#1E2A2D;--hot-bg:#3A2719;--chip-bg:#15322D;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1719;--surface:#162124;--tint:rgba(93,184,169,.07);
+  --ink:#E2EAE6;--ink-soft:#9AAEAF;--verdigris:#5DB8A9;--copper:#E39462;
+  --rule:rgba(226,234,230,.13);--rule-strong:rgba(226,234,230,.28);
+  --grid-a:rgba(93,184,169,.04);--grid-b:rgba(93,184,169,.08);
+    --off:#4E5E61;--off-bg:#1E2A2D;--hot-bg:#3A2719;--chip-bg:#15322D;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:110px}
+body{
+  margin:0;color:var(--ink);
+  font-family:"Spectral",Georgia,serif;font-size:17px;line-height:1.62;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid-a) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-a) 1px,transparent 1px),
+    linear-gradient(var(--grid-b) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-b) 1px,transparent 1px);
+  background-size:9px 9px,9px 9px,45px 45px,45px 45px;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+a{color:var(--verdigris)}
+
+/* abertura */
+header.hero{padding:52px 0 30px}
+.kicker{font-family:"Archivo",sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin:0 0 .6em}
+h1{font-family:"Archivo",sans-serif;font-weight:700;font-size:clamp(2.3rem,6.5vw,3.6rem);line-height:.98;letter-spacing:-.03em;margin:0 0 .4em}
+h1 em{font-family:"Spectral",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.hero p{margin:0 0 1em;max-width:60ch;color:var(--ink-soft)}
+.legenda{display:flex;gap:10px 22px;flex-wrap:wrap;font-family:"Archivo",sans-serif;font-size:.8rem;color:var(--ink-soft)}
+.legenda span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:1px}
+.legenda .l1::before{background:var(--verdigris)}
+.legenda .l2::before{background:var(--copper)}
+.legenda .l3::before{border:1.5px dashed var(--ink-soft)}
+
+/* navegação */
+nav.indice{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 94%,transparent);
+  border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong);padding:9px 0;backdrop-filter:blur(3px)}
+.nav-in{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.grupo{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.grupo b{font-family:"Archivo",sans-serif;font-size:.72rem;font-weight:600;color:var(--ink-soft);margin-right:3px;text-transform:uppercase;letter-spacing:.05em}
+.grupo a{font-family:"Archivo",sans-serif;font-size:.78rem;font-weight:500;text-decoration:none;color:var(--ink);
+  border:1px solid var(--rule-strong);padding:1px 8px;border-radius:2px;line-height:1.6}
+.grupo a:hover{background:var(--ink);color:var(--paper)}
+.grupo.prova a{border-color:color-mix(in srgb,var(--copper) 55%,transparent)}
+.spacer{flex:1 1 auto}
+#toggleAll{font-family:"Archivo",sans-serif;font-size:.78rem;font-weight:600;padding:3px 12px;border:1px solid var(--verdigris);
+  background:transparent;color:var(--verdigris);border-radius:2px;cursor:pointer}
+#toggleAll:hover{background:var(--verdigris);color:var(--surface)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+
+/* seções */
+.secao{margin:44px 0 18px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.secao h2{font-family:"Archivo",sans-serif;font-size:1.6rem;letter-spacing:-.02em;margin:0}
+.secao p{margin:0;color:var(--ink-soft);font-size:.95rem}
+
+/* cartões */
+.card{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--verdigris);border-radius:2px;padding:22px 26px 20px;margin:0 0 18px}
+.card.pv{border-left-color:var(--copper)}
+.card-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-family:"Archivo",sans-serif;font-size:.74rem;font-weight:500;color:var(--ink-soft);margin-bottom:4px}
+.card-top .num{color:var(--verdigris);font-weight:700}
+.card.pv .card-top .num{color:var(--copper)}
+.card h3{font-family:"Archivo",sans-serif;font-weight:600;font-size:1.15rem;letter-spacing:-.012em;margin:0 0 .5em;line-height:1.3}
+.card p{margin:.6em 0}
+.dados{display:flex;flex-wrap:wrap;gap:4px 8px;margin:.8em 0;padding:0;list-style:none}
+.dados li{font-size:.92rem;background:var(--tint);border:1px solid var(--rule);padding:1px 9px;border-radius:2px}
+.itens{margin:.5em 0;padding-left:1.4em}
+.itens li{margin:.3em 0}
+.itens .pts{font-family:"Archivo",sans-serif;font-size:.75rem;color:var(--copper);font-weight:600;margin-left:4px}
+
+figure{margin:16px 0}
+figure svg{display:block;width:100%;height:auto;margin:0 auto}
+figcaption{font-family:"Archivo",sans-serif;font-size:.78rem;color:var(--ink-soft);text-align:center;margin-top:6px;line-height:1.45}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 18px;align-items:end}
+.figs.dois{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.fig-s svg{max-width:300px}
+.fig-m svg{max-width:440px}
+.fig-l svg{max-width:640px}
+
+/* enunciado da prova, fiel ao papel */
+.enun-prova>p:first-child{margin-top:.2em}
+.enun-prova strong{font-family:"Archivo",sans-serif;font-weight:700}
+.enun-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 22px;align-items:center;margin:12px 0}
+.enun-grid figure{margin:0}
+.enun-grid figure svg{max-width:400px}
+.enun-grid.largo{grid-template-columns:1fr}
+.enun-grid.largo figure svg{max-width:640px}
+.enun-grid.largo .dados-box{justify-self:start}
+.dados-box{border:1.5px solid var(--ink);padding:8px 16px 10px;font-size:.95rem;line-height:1.75;background:var(--surface);min-width:200px}
+.dados-box .rt,.formulario .rt{display:block;font-family:"Archivo",sans-serif;font-weight:700;font-size:.82rem;text-align:center;text-decoration:underline;margin-bottom:2px}
+.formulario{border:1px solid var(--rule-strong);background:var(--tint);padding:6px 14px;margin:12px 0;border-radius:2px}
+.formulario .rt{text-align:left;text-decoration:none;text-transform:uppercase;letter-spacing:.08em;font-size:.7rem;color:var(--ink-soft)}
+.formulario .katex-display{margin:.35em 0}
+@media (max-width:640px){.enun-grid{grid-template-columns:1fr}.dados-box{justify-self:start}}
+
+/* resolução */
+details.res{margin-top:16px;border-top:1px dashed var(--rule-strong);padding-top:12px}
+details.res>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  font-family:"Archivo",sans-serif;font-size:.83rem;font-weight:600;color:var(--copper);border:1px solid var(--copper);padding:5px 14px;border-radius:2px}
+details.res>summary::-webkit-details-marker{display:none}
+details.res>summary::before{content:"▸";transition:transform .15s}
+details.res[open]>summary::before{transform:rotate(90deg)}
+details.res[open]>summary{background:var(--copper);color:var(--surface)}
+.item-h{font-family:"Archivo",sans-serif;font-weight:700;font-size:.95rem;margin:22px 0 4px;color:var(--ink);display:flex;gap:8px;align-items:baseline}
+.item-h .pts{font-size:.74rem;color:var(--copper);font-weight:600}
+ol.passos{list-style:none;counter-reset:p;margin:8px 0 0;padding:0}
+ol.passos>li{counter-increment:p;position:relative;padding:2px 0 8px 40px;margin:0 0 6px;border-left:1px solid var(--rule);margin-left:12px}
+ol.passos>li::before{content:counter(p);position:absolute;left:-13px;top:2px;width:25px;height:25px;border-radius:50%;
+  background:var(--surface);border:1.5px solid var(--verdigris);color:var(--verdigris);font-family:"Archivo",sans-serif;font-size:.75rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+ol.passos>li:last-child{border-left-color:transparent}
+ol.passos h4{font-family:"Archivo",sans-serif;font-size:.86rem;font-weight:600;margin:0 0 2px;letter-spacing:-.005em}
+ol.passos p{margin:.25em 0 .4em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:.55em 0}
+.katex{font-size:1.06em}
+.katex{position:relative} /* prende o MathML oculto do KaTeX e evita rolagem lateral no celular */
+
+.resp{margin:14px 0 4px;padding:10px 16px;border:1.5px solid var(--verdigris);border-radius:2px;background:var(--tint)}
+.resp .rt{font-family:"Archivo",sans-serif;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--verdigris);display:block;margin-bottom:2px}
+.resp p{margin:.2em 0}
+.aviso{margin:14px 0;padding:10px 16px;border-left:3px solid var(--copper);background:color-mix(in srgb,var(--copper) 8%,transparent)}
+.aviso .rt{font-family:"Archivo",sans-serif;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--copper);display:block}
+.aviso p{margin:.3em 0}
+.prova-nota{margin:18px 0 4px;padding:12px 16px;border:1.5px dashed var(--rule-strong);border-radius:3px}
+.prova-nota .rt{font-family:"Archivo",sans-serif;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nota{font-size:.75rem;letter-spacing:0;text-transform:none;background:var(--ink);color:var(--surface);padding:0 8px;border-radius:9px}
+.prova-nota ul{margin:.4em 0 0;padding-left:1.2em}
+.prova-nota li{margin:.3em 0}
+.ok{color:var(--verdigris);font-weight:600}
+.err{color:var(--copper);font-weight:600}
+.extra{font-size:.93rem;color:var(--ink-soft)}
+
+table.t{border-collapse:collapse;margin:10px 0;font-size:.93rem;font-variant-numeric:tabular-nums}
+table.t th,table.t td{border:1px solid var(--rule-strong);padding:3px 11px;text-align:center}
+table.t th{font-family:"Archivo",sans-serif;font-size:.78rem;font-weight:600;background:var(--tint)}
+table.t td.l{text-align:left}
+.tbl-wrap{overflow-x:auto}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:.92em;letter-spacing:.06em}
+
+/* svg */
+svg .w{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+svg .w.hl{stroke:var(--copper);stroke-width:2.1}
+svg .dot{fill:var(--ink)}
+svg text{font-family:"Archivo",sans-serif;fill:var(--ink)}
+svg .lbl{font-size:13px;font-weight:500}
+svg .in{font-size:13.5px;font-weight:600}
+svg .nm{font-size:11px;fill:var(--ink-soft)}
+svg .sz{font-size:11.5px;font-weight:700;fill:var(--copper)}
+svg .sub{font-size:.74em}
+svg .ovl{text-decoration:overline}
+svg .acc{fill:var(--copper);font-weight:600;font-size:12px}
+svg .cur{fill:none;stroke:var(--copper);stroke-width:1.5}
+svg .curh{fill:var(--copper)}
+svg .box{fill:var(--tint);stroke:var(--ink);stroke-width:1.3}
+svg .hlbox{fill:none;stroke:var(--copper);stroke-width:1.4;stroke-dasharray:5 4}
+svg .bit0{fill:var(--copper)}
+svg .ax{fill:none;stroke:var(--ink);stroke-width:1.3}
+svg .axh{fill:var(--ink)}
+svg .gd{fill:none;stroke:var(--ink-soft);stroke-width:1;stroke-dasharray:4 4}
+svg .cv{fill:none;stroke:var(--verdigris);stroke-width:2.4;stroke-linejoin:round}
+svg .cv2{fill:none;stroke:var(--copper);stroke-width:2;stroke-dasharray:6 4}
+svg .cv3{fill:none;stroke:var(--copper);stroke-width:2.2}
+svg .pt{fill:var(--surface);stroke:var(--copper);stroke-width:2}
+svg .pl{font-size:12px;font-weight:600;fill:var(--copper)}
+svg .tk{font-size:11.5px;fill:var(--ink-soft)}
+svg .nt{font-size:11px;fill:var(--ink-soft);font-style:italic}
+svg .axl{font-size:12.5px;font-weight:600}
+svg .sig{fill:none;stroke:var(--verdigris);stroke-width:2;stroke-linejoin:round}
+svg .ph{font-size:10.5px;fill:var(--ink-soft)}
+
+/* resolução no estilo «um passo, uma figura»: destaques nas figuras e caixas didáticas */
+svg .w.hot{stroke:var(--copper);stroke-width:2.5}
+svg .w.off{stroke:var(--off)}
+svg .dim{opacity:.3}
+svg .dot.hot{fill:var(--copper)}
+svg .dot.off{fill:var(--off)}
+svg text.off{fill:var(--off)}
+svg .box.hot{stroke:var(--copper);fill:var(--hot-bg);stroke-width:2}
+svg .box.off{stroke:var(--off)}
+svg .chip rect{fill:var(--chip-bg);stroke:var(--verdigris);stroke-width:1}
+svg .chip text{fill:var(--verdigris);font-size:11.5px;font-weight:600}
+svg .chip.hot rect{fill:var(--hot-bg);stroke:var(--copper)}
+svg .chip.hot text{fill:var(--copper)}
+svg .chip.off rect{fill:var(--off-bg);stroke:var(--off)}
+svg .chip.off text{fill:var(--ink-soft)}
+svg .tag{fill:var(--copper);font-size:12px;font-weight:700}
+
+.leg-res{display:flex;flex-wrap:wrap;gap:4px 16px;font-family:"Archivo",sans-serif;font-size:.74rem;color:var(--ink-soft);margin:12px 0 0}
+.leg-res span{display:inline-flex;align-items:center;gap:6px}
+.leg-res i{display:inline-block;width:16px;height:4px;border-radius:2px}
+.leg-res .k-hot{background:var(--copper)}
+.leg-res .k-off{background:var(--off)}
+.leg-res .k-dim{background:var(--ink);opacity:.3}
+.leg-res .k-node{background:var(--chip-bg);border:1px solid var(--verdigris);height:10px;width:16px}
+.leg-res .k-tag{color:var(--copper);font-weight:700;letter-spacing:.04em}
+
+ol.passos>li{padding-bottom:14px}
+ol.passos h4{font-size:.98rem;margin-bottom:4px}
+ol.passos h5{font-family:"Archivo",sans-serif;font-size:.84rem;font-weight:600;margin:12px 0 2px;color:var(--ink-soft)}
+ol.passos figure{margin:12px 0}
+ol.passos ul{margin:.3em 0 .5em;padding-left:1.2em}
+ol.passos ul li{margin:.2em 0}
+
+.regra{margin:12px 0;padding:10px 16px;border:1.5px solid var(--copper);background:var(--hot-bg);border-radius:3px}
+.regra .rt{font-family:"Archivo",sans-serif;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--copper);display:block;margin-bottom:2px}
+.regra p{margin:.3em 0}
+.regra ul{margin:.3em 0;padding-left:1.2em}
+.foco{margin:10px 0;padding:2px 0 2px 14px;border-left:3px solid var(--verdigris)}
+
+.cmp{margin:10px 0;padding:10px 14px;background:var(--surface);border:1px solid var(--rule-strong);border-radius:3px;display:flex;flex-direction:column;gap:7px;font-family:"Archivo",sans-serif}
+.cmp .hd{font-size:.82rem;font-weight:600;color:var(--ink-soft)}
+.cmp .bar{display:grid;grid-template-columns:128px minmax(0,1fr) 66px;gap:10px;align-items:center;font-size:.84rem;font-variant-numeric:tabular-nums}
+.cmp .bar span:last-child{text-align:right}
+.cmp .tr{height:10px;background:var(--off-bg);border-radius:5px;overflow:hidden}
+.cmp .fl{height:100%;border-radius:5px;background:var(--verdigris)}
+.cmp .fl.b{background:var(--copper)}
+.cmp .vd{font-size:.88rem}
+.pill{display:inline-block;font-family:"Archivo",sans-serif;font-size:.76rem;font-weight:600;padding:0 9px;border-radius:9px;line-height:1.65}
+.pill.sat{background:var(--chip-bg);color:var(--verdigris)}
+.pill.tri{background:var(--hot-bg);color:var(--copper)}
+.pill.cor{background:var(--off-bg);color:var(--ink-soft)}
+.val{display:inline-block;margin:8px 0 4px;padding:4px 14px;background:var(--chip-bg);border-left:3px solid var(--verdigris);font-family:"Archivo",sans-serif;font-size:.95rem}
+.val b{color:var(--verdigris);font-weight:700}
+
+.lab{margin:12px 0;padding:14px 16px;background:var(--surface);border:1px solid var(--rule-strong);border-radius:3px;font-family:"Archivo",sans-serif}
+.lab label{font-size:.88rem;font-weight:500}
+.lab input[type=range]{width:100%;accent-color:var(--copper);margin:10px 0}
+.lab-g{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:14px;align-items:center}
+.lab-f svg{width:100%;height:auto}
+.readout{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.readout div{background:var(--tint);border-radius:3px;padding:6px 10px;display:flex;flex-direction:column}
+.readout span{font-size:.72rem;color:var(--ink-soft)}
+.readout b{font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums}
+.lab .small{font-size:.8rem;color:var(--ink-soft);margin:.6em 0 0}
+
+.addr{display:grid;grid-template-columns:4fr 12fr 12fr;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;font-family:"Archivo",sans-serif;font-size:.84rem;text-align:center;margin:12px 0}
+.addr span{padding:9px 4px;border-right:1px solid var(--rule-strong);line-height:1.3}
+.addr span:last-child{border-right:0}
+.addr b{display:block;font-size:1.05rem}
+.addr .a1{background:var(--hot-bg);color:var(--copper)}
+.addr .a2{background:var(--chip-bg);color:var(--verdigris)}
+.addr .a3{background:var(--tint)}
+@media (max-width:600px){.lab-g{grid-template-columns:1fr}.cmp .bar{grid-template-columns:96px minmax(0,1fr) 58px}}
+
+footer{padding:30px 0 70px;color:var(--ink-soft);font-size:.88rem}
+@media (max-width:600px){
+  body{font-size:16px}
+  .card{padding:18px 16px 16px}
+  ol.passos>li{padding-left:30px}
+  nav.indice{position:static}
+  html{scroll-padding-top:12px}
+}
+@media print{nav.indice{display:none} details.res{display:block} .card{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <p class="kicker">PSI3024 · Eletrônica · preparação para a P3</p>
+  <h1>Lista 3 <em>e</em> Prova P3 de 2025, resolvidas passo a passo</h1>
+  <p>As 11 questões da Terceira Lista Adicional (2025) e as 5 questões da P3 de 2025. Cada questão traz o enunciado, a figura redesenhada e a resolução completa (abra em «Resolução passo a passo»). Nas questões da prova, há também um comentário sobre a resolução manuscrita fotografada: o que valeu ponto e onde ela perdeu ponto.</p>
+  <div class="legenda">
+    <span class="l1">Lista 3</span>
+    <span class="l2">Prova P3 · 2025</span>
+    <span class="l3">comentário da prova corrigida</span>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Índice">
+  <div class="wrap nav-in">
+    <div class="grupo"><b>Lista</b>
+      <a href="#l1">1</a><a href="#l2">2</a><a href="#l3">3</a><a href="#l4">4</a><a href="#l5">5</a><a href="#l6">6</a><a href="#l7">7</a><a href="#l8">8</a><a href="#l9">9</a><a href="#l10">10</a><a href="#l11">11</a>
+    </div>
+    <div class="grupo prova"><b>Prova</b>
+      <a href="#p1">Q1</a><a href="#p2">Q2</a><a href="#p3">Q3</a><a href="#p4">Q4</a><a href="#p5">Q5</a>
+    </div>
+    <span class="spacer"></span>
+    <button id="toggleAll" type="button">Abrir todas as resoluções</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================================================================== -->
+<div class="secao"><h2>Lista 3</h2><p>Terceira Lista Adicional Preparatória, 2025 (com gabarito)</p></div>
+
+<!-- ============ L1 ============ -->
+<article class="card" id="l1">
+  <div class="card-top"><span class="num">Lista · Questão 1</span><span>inversor CMOS · transição · potência dinâmica</span></div>
+  <h3>Inversor CMOS: tensão de transição, corrente máxima e potência dinâmica</h3>
+  <p>Dado o inversor CMOS da figura:</p>
+  <ul class="dados">
+    <li>\(k_p' = 100\ \mu\text{A/V}^2\)</li><li>\(k_n' = 200\ \mu\text{A/V}^2\)</li><li>\((W/L)_p = 8\)</li><li>\((W/L)_n = 1\)</li><li>\(\lambda = 0\)</li><li>\(V_{DD} = 5\ \text{V}\)</li><li>\(|V_{tp}| = |V_{tn}| = 1\ \text{V}\)</li>
+  </ul>
+  <ol class="itens" type="a">
+    <li>Determine a tensão de entrada \(v_E\) da transição abrupta de \(v_O\) e esboce a curva \(v_O \times v_E\) com as coordenadas de todos os pontos notáveis.</li>
+    <li>Determine a corrente máxima \(i_{D\text{máx}}\) que passa pelos transistores na transição e esboce \(i_D \times v_E\).</li>
+    <li>Se \(C_S\) modela todas as capacitâncias do nó de saída e a entrada é uma onda quadrada entre 0 e \(V_{DD}\), deduza a potência dinâmica (dica: a energia armazenada em cada transição é \(C_S V^2/2\)).</li>
+  </ol>
+  <figure class="fig-s"><div data-fig="inv"></div><figcaption>Figura do enunciado. A capacitância \(C\) é a \(C_S\) do item (c): modela todas as capacitâncias ligadas ao nó de saída.</figcaption></figure>
+
+  <details class="res"><summary>Resolução passo a passo</summary>
+    <div class="item-h">(a) Tensão de transição e curva de transferência</div>
+    <ol class="passos">
+      <li><h4>Reconhecer as peças e as tensões de cada transistor</h4>
+        <figure class="fig-s"><div data-fig="inv" data-st='{"chips":[[146,22,"5 V"],[146,218,"0 V"]]}'></div></figure>
+        <p>Q<sub>P</sub> tem a fonte em \(V_{DD} = 5\ \text{V}\) (em cima); Q<sub>N</sub> tem a fonte no terra (embaixo). Os dois recebem \(v_E\) na porta e se encontram na saída. Em série, levam <b>a mesma corrente</b>.</p>
+        <div class="regra"><span class="rt">Regra</span>
+          <ul>
+            <li><b>nMOS:</b> fonte = terminal de menor tensão. \(v_{GS} = V_G - V_S\), \(v_{DS} = V_D - V_S\).</li>
+            <li><b>pMOS:</b> fonte = terminal de maior tensão. Use \(v_{SG} = V_S - V_G\) e \(v_{SD} = V_S - V_D\).</li>
+          </ul></div>
+        <div class="tbl-wrap"><table class="t">
+          <tr><th>Transistor</th><th>controle</th><th>canal</th><th>overdrive</th><th>\(k'\,W/L\)</th></tr>
+          <tr><td>Q<sub>N</sub></td><td>\(v_{GS} = v_E\)</td><td>\(v_{DS} = v_O\)</td><td>\(v_E - 1\)</td><td>\(200\mu\cdot 1 = 200\ \mu\text{A/V}^2\)</td></tr>
+          <tr><td>Q<sub>P</sub></td><td>\(v_{SG} = 5 - v_E\)</td><td>\(v_{SD} = 5 - v_O\)</td><td>\(4 - v_E\)</td><td>\(100\mu\cdot 8 = 800\ \mu\text{A/V}^2\)</td></tr>
+        </table></div></li>
+      <li><h4>O que caracteriza a transição abrupta</h4>
+        <p>No trecho vertical da curva os <b>dois transistores estão saturados</b>. Com \(\lambda = 0\), a corrente de cada um depende só de \(v_E\), e a saída pode ocupar uma faixa inteira sem mudar a corrente. Basta igualar as duas correntes de saturação:</p>
+        <figure class="fig-s"><div data-fig="inv" data-st='{"qp":"hot","qn":"hot","chips":[[2,196,"v_E = ?"]]}'></div><figcaption>Os dois saturados, mesma corrente.</figcaption></figure>
+        \[ \underbrace{\tfrac12\cdot 200\mu\,(v_E-1)^2}_{\text{Q}_N} = \underbrace{\tfrac12\cdot 800\mu\,(4 - v_E)^2}_{\text{Q}_P} \;\Rightarrow\; (v_E-1)^2 = 4\,(4-v_E)^2 \]</li>
+      <li><h4>Resolver (atalho: tirar a raiz em vez de expandir)</h4>
+        \[ v_E - 1 = \pm\, 2\,(4 - v_E) \]
+        <ul>
+          <li>Sinal \(+\): \(3v_E = 9 \Rightarrow v_E = 3\ \text{V}\).</li>
+          <li>Sinal \(-\): \(v_E = 7\ \text{V}\), fora da faixa 0–5 V. Descartada.</li>
+        </ul>
+        <div class="val">\(v_E = \) <b>3 V</b></div>
+        <p class="extra">O gabarito expande e chega a \(3v_E^2 - 30v_E + 63 = 0\), com as mesmas raízes 3 e 7. Pela fórmula: \(r = 800/200 = 4\), \(V_M = (1 + 2\cdot 4)/3 = 3\ \text{V}\). O pMOS é 4 vezes mais forte, então a transição fica acima de \(V_{DD}/2\).</p></li>
+      <li><h4>Conferir as regiões e achar o trecho vertical</h4>
+        <div class="cmp" data-m="on" data-h="Q<sub>N</sub> em v<sub>E</sub> = 3 V" data-l1="v<sub>GS</sub>" data-v1="3" data-l2="V<sub>tn</sub>" data-v2="1" data-max="5"></div>
+        <div class="cmp" data-m="on" data-h="Q<sub>P</sub> em v<sub>E</sub> = 3 V" data-l1="v<sub>SG</sub> = 5 − 3" data-v1="2" data-l2="|V<sub>tp</sub>|" data-v2="1" data-max="5"></div>
+        <p>Os dois conduzem. Para estarem saturados, o canal precisa ser maior ou igual ao overdrive:</p>
+        \[ \text{Q}_N:\ v_O \ge 3 - 1 = 2\ \text{V} \qquad \text{Q}_P:\ 5 - v_O \ge 2 - 1 \Rightarrow v_O \le 4\ \text{V} \]
+        <p>Então em \(v_E = 3\ \text{V}\) a saída cai na vertical de 4 V para 2 V.</p></li>
+      <li><h4>Pontos notáveis e curva</h4>
+        <ul>
+          <li>\(v_E \le V_{tn} = 1\ \text{V}\): Q<sub>N</sub> cortado, \(v_O = 5\ \text{V}\).</li>
+          <li>1 a 3 V: Q<sub>N</sub> saturado e Q<sub>P</sub> em triodo.</li>
+          <li>3 V: queda vertical de 4 V para 2 V.</li>
+          <li>3 a 4 V: Q<sub>P</sub> saturado e Q<sub>N</sub> em triodo.</li>
+          <li>\(v_E \ge V_{DD} - |V_{tp}| = 4\ \text{V}\): Q<sub>P</sub> cortado, \(v_O = 0\).</li>
+        </ul>
+        <figure class="fig-m"><div data-fig="vtc-l1"></div><figcaption>Curva de transferência calculada numericamente. Pontos notáveis: (1; 5), (3; 4), (3; 2) e (4; 0).</figcaption></figure>
+        <p class="extra">Se pedirem os pontos de inclinação −1 (não aparecem no gabarito): \(V_{IL} \approx 2{,}78\ \text{V}\) (com \(v_O \approx 4{,}61\ \text{V}\)) e \(V_{IH} \approx 3{,}49\ \text{V}\) (com \(v_O \approx 0{,}22\ \text{V}\)).</p></li>
+      <li><h4>Experimente</h4>
+        <div class="lab" data-lab="inv" data-f="inv" data-x="E" data-kn="200e-6" data-kp="800e-6" data-vdd="5" data-vt="1" data-u="uA" data-v0="2" data-note="Abaixo de 1 V o Q<sub>N</sub> fica cinza (cortado); acima de 4 V é o Q<sub>P</sub>. Perto de 3 V a saída despenca."></div></li>
+    </ol>
+    <div class="resp"><span class="rt">Resposta (a)</span><p>\(v_E = 3\ \text{V}\), com a saída caindo verticalmente de 4 V para 2 V.</p></div>
+
+    <div class="item-h">(b) Corrente máxima e gráfico \(i_D \times v_E\)</div>
+    <ol class="passos">
+      <li><h4>Onde a corrente é máxima</h4>
+        <p>Em cada trecho, quem limita a corrente é o transistor saturado. O máximo fica no ponto de transição, com os dois saturados:</p>
+        \[ i_{D\text{máx}} = \tfrac12\cdot 200\mu\,(3-1)^2 = 400\ \mu\text{A} \qquad (\text{Q}_P:\ \tfrac12\cdot 800\mu\,(4-3)^2 = 400\ \mu\text{A ✓}) \]
+        <div class="val">\(i_{D\text{máx}} = \) <b>400 µA</b></div></li>
+      <li><h4>Onde a corrente é zero</h4>
+        <div class="figs dois">
+          <figure><div data-fig="inv" data-st='{"qn":"off","qp":"hot","cur":false,"chips":[[2,196,"v_E ≤ 1 V"],[180,94,"v_O = 5 V"]]}'></div><figcaption>\(v_E \le 1\ \text{V}\): Q<sub>N</sub> cortado.</figcaption></figure>
+          <figure><div data-fig="inv" data-st='{"qp":"off","qn":"hot","cur":false,"chips":[[2,196,"v_E ≥ 4 V"],[180,94,"v_O = 0"]]}'></div><figcaption>\(v_E \ge 4\ \text{V}\): Q<sub>P</sub> cortado.</figcaption></figure>
+        </div>
+        <p>Com um dos dois cortado não há caminho de \(V_{DD}\) ao terra.</p></li>
+      <li><h4>Trechos e esboço</h4>
+        \[ i_D = \begin{cases} 0, & v_E \le 1 \\ 100\mu\,(v_E - 1)^2, & 1 \le v_E \le 3 \quad (\text{Q}_N\text{ saturado}) \\ 400\mu\,(4 - v_E)^2, & 3 \le v_E \le 4 \quad (\text{Q}_P\text{ saturado}) \\ 0, & v_E \ge 4 \end{cases} \]
+        <p>O gabarito desenha um triângulo com vértices em (1; 0), (3; 400 µA) e (4; 0). A forma exata são dois arcos de parábola com os mesmos pontos notáveis.</p>
+        <figure class="fig-m"><div data-fig="id-l1"></div><figcaption>\(i_D \times v_E\): parábolas exatas (linha cheia) e o esboço em triângulo do gabarito (tracejado).</figcaption></figure></li>
+    </ol>
+    <div class="resp"><span class="rt">Resposta (b)</span><p>\(i_{D\text{máx}} = 400\ \mu\text{A}\) em \(v_E = 3\ \text{V}\). A corrente é nula para \(v_E \le 1\ \text{V}\) e para \(v_E \ge 4\ \text{V}\).</p></div>
+
+    <div class="item-h">(c) Potência dinâmica</div>
+    <ol class="passos">
+      <li><h4>Subida da saída (entrada vai a 0)</h4>
+        <figure class="fig-s"><div data-fig="inv" data-st='{"qp":"hot","qn":"off","o":"hot","cap":"hot","cur":false,"arrows":[[214,118,214,142,"i",224,134]],"chips":[[2,196,"v_E = 0"],[150,228,"carrega a 5 V","hot"]]}'></div></figure>
+        <p>Q<sub>P</sub> conduz e Q<sub>N</sub> corta. A fonte entrega a carga \(Q = C_S V_{DD}\) sob tensão \(V_{DD}\): energia \(Q\,V_{DD} = C_S V_{DD}^2\). Metade fica guardada no capacitor (\(C_S V_{DD}^2/2\)) e metade é dissipada em Q<sub>P</sub>.</p></li>
+      <li><h4>Descida da saída (entrada vai a \(V_{DD}\))</h4>
+        <figure class="fig-s"><div data-fig="inv" data-st='{"qn":"hot","qp":"off","o":"hot","cap":"hot","cur":false,"arrows":[[214,142,214,118,"i",224,134]],"chips":[[2,196,"v_E = 5 V"],[150,228,"descarrega","hot"]]}'></div></figure>
+        <p>Q<sub>N</sub> conduz e Q<sub>P</sub> corta. A energia \(C_S V_{DD}^2/2\) que estava guardada é dissipada em Q<sub>N</sub>. A fonte não entrega nada nesta fase.</p></li>
+      <li><h4>Somar por período</h4>
+        <p>Cada período \(T = 1/f\) tem uma subida e uma descida. No total, a fonte entrega \(C_S V_{DD}^2\) por ciclo, e tudo vira calor:</p>
+        \[ P_D = \frac{C_S V_{DD}^2}{T} = f\,C_S\,V_{DD}^2 \]
+        <div class="val">\(P_D = \) <b>\(f\,C_S\,V_{DD}^2\)</b></div></li>
+    </ol>
+    <div class="resp"><span class="rt">Resposta (c)</span><p>\(P_D = f\,C_S\,V_{DD}^2\). Não depende dos W/L nem da resistência dos transistores, só da energia que passa pelo capacitor a cada ciclo.</p></div>
+  </details>
+</article>
+
+<!-- ============ L2 ============ -->
+<article class="card" id="l2">
+  <div class="card-top"><span class="num">Lista · Questão 2</span><span>síntese de porta CMOS</span></div>
+  <h3>Circuito CMOS para \(Y = \overline{A(B + CD)}\)</h3>
+  <p>Esboce o circuito CMOS que realize a função \(Y = \overline{A(B+CD)}\).</p>
+
+  <details class="res"><summary>Resolução passo a passo</summary>
+    <ol class="passos">
+      <li><h4>Rede pull-down (nMOS): a função sem a barra</h4>
+        <div class="regra"><span class="rt">Regra</span><p>A rede n liga \(Y\) ao terra quando a expressão <b>sem a barra</b> vale 1. Na rede n, <b>E vira série</b> (só conduz se os dois conduzirem) e <b>OU vira paralelo</b> (basta um conduzir).</p></div>
+        <p>\(A\cdot(B + CD)\): A em série com o bloco \((B + CD)\). Dentro dele, B em paralelo com (C em série com D).</p>
+        <figure class="fig-m"><div data-fig="abcd" data-st='{"pa":"dim","pb":"dim","pc":"dim","pd":"dim","na":"hot","nb":"hot","nc":"hot","nd":"hot"}'></div></figure>
+        \[ \text{PDN} = Q_{NA}\ \text{em série com}\ \big[\,Q_{NB}\ \parallel\ (Q_{NC}\ \text{série}\ Q_{ND})\,\big] \]</li>
+      <li><h4>Rede pull-up (pMOS): a dual</h4>
+        <p>Troque série por paralelo e vice-versa. As entradas entram direto nas portas, porque o pMOS já conduz com 0:</p>
+        <figure class="fig-m"><div data-fig="abcd" data-st='{"na":"dim","nb":"dim","nc":"dim","nd":"dim","pa":"hot","pb":"hot","pc":"hot","pd":"hot"}'></div></figure>
+        \[ \text{PUN} = Q_{PA}\ \parallel\ \big[\,Q_{PB}\ \text{série}\ (Q_{PC} \parallel Q_{PD})\,\big] \]
+        <p>Isso equivale a \(Y = \bar A + \bar B(\bar C + \bar D)\), que é a forma de De Morgan de \(\overline{A(B+CD)}\).</p></li>
+      <li><h4>Conferir com um caso: A = 1, B = 0, C = D = 1</h4>
+        <figure class="fig-m"><div data-fig="abcd" data-st='{"na":"hot","nb":"off","nc":"hot","nd":"hot","yr":"hot","pa":"off","pb":"hot","pc":"off","pd":"off","chips":[[280,262,"A=1 B=0 C=D=1"],[300,236,"Y = 0","hot"]]}'></div></figure>
+        <ul>
+          <li><b>Rede n:</b> Q<sub>NA</sub>, Q<sub>NC</sub> e Q<sub>ND</sub> conduzem (entrada 1). Há caminho de Y ao terra por A–C–D.</li>
+          <li><b>Rede p:</b> Q<sub>PA</sub> corta (A = 1). Q<sub>PB</sub> conduz (B = 0), mas está em série com Q<sub>PC</sub> ∥ Q<sub>PD</sub>, os dois cortados. Não há caminho de \(V_{DD}\) a Y.</li>
+        </ul>
+        <p>Resultado \(Y = 0\). A função dá \(\overline{1\cdot(0 + 1\cdot 1)} = \bar 1 = 0\) ✓. Repare que <b>nunca</b> as duas redes conduzem ao mesmo tempo.</p></li>
+      <li><h4>Contagem</h4>
+        <p>São 4 entradas, portanto 8 transistores (2 por entrada), como em toda porta CMOS complementar.</p>
+        <figure class="fig-m"><div data-fig="abcd"></div><figcaption>Porta CMOS para \(Y = \overline{A(B+CD)}\). É o mesmo circuito da Figura 1 da questão 3.</figcaption></figure></li>
+    </ol>
+  </details>
+</article>
+
+<!-- ============ L3 ============ -->
+<article class="card" id="l3">
+  <div class="card-top"><span class="num">Lista · Questão 3</span><span>dimensionamento · pior caso</span></div>
+  <h3>Dimensionar a porta da Figura 1 para ter os atrasos do inversor básico</h3>
+  <p>Para a porta CMOS da Figura 1, especifique W/L de todos os transistores em termos das razões \(n\) e \(p\) do inversor básico, de modo que \(t_{PHL}\) e \(t_{PLH}\) da porta, no pior caso, sejam iguais aos do inversor básico.</p>
+
+  <details class="res"><summary>Resolução passo a passo</summary>
+    <ol class="passos">
+      <li><h4>Reconhecer o circuito</h4>
+        <p>A Figura 1 é a porta da questão 2, \(Y = \overline{A(B+CD)}\): Q<sub>NA</sub> em série com [Q<sub>NB</sub> ∥ (Q<sub>NC</sub>–Q<sub>ND</sub>)], e Q<sub>PA</sub> em paralelo com [Q<sub>PB</sub> em série com (Q<sub>PC</sub> ∥ Q<sub>PD</sub>)].</p></li>
+      <li><h4>A regra de dimensionamento</h4>
+        <div class="regra"><span class="rt">Regra</span>
+          <p>Um transistor ligado se comporta como uma resistência proporcional a \(1/(W/L)\). Em série, as resistências se somam. Para ter o atraso do inversor, <b>cada caminho que conduz sozinho</b> (o pior caso) precisa ter a mesma resistência do transistor do inversor:</p>
+          \[ \sum_{\text{caminho}} \frac{1}{(W/L)_i} = \frac{1}{n}\quad\text{(rede n)},\qquad \sum_{\text{caminho}} \frac{1}{(W/L)_i} = \frac{1}{p}\quad\text{(rede p)} \]</div>
+        <p class="foco">Pior caso = um caminho só. Se dois caminhos conduzirem em paralelo, a resistência cai e a porta fica mais rápida, não mais lenta.</p></li>
+      <li><h4>Rede n, caminho A–B</h4>
+        <figure class="fig-m"><div data-fig="abcd" data-st='{"dim":true,"na":"hot","nb":"hot"}'></div></figure>
+        <p>Dois transistores em série. Dividindo o «orçamento» igualmente, cada um fica com o dobro:</p>
+        \[ \frac{1}{n_A} + \frac{1}{n_B} = \frac{1}{2n} + \frac{1}{2n} = \frac{1}{n} \;\Rightarrow\; n_A = n_B = 2n \]</li>
+      <li><h4>Rede n, caminho A–C–D</h4>
+        <figure class="fig-m"><div data-fig="abcd" data-st='{"dim":true,"na":"hot","nc":"hot","nd":"hot"}'></div></figure>
+        <p>Q<sub>NA</sub> já foi escolhido (\(2n\)) e consome metade do orçamento. Sobra \(\frac{1}{2n}\) para C e D em série:</p>
+        \[ \frac{1}{2n} + \frac{1}{n_C} + \frac{1}{n_D} = \frac1n \;\Rightarrow\; \frac{2}{n_C} = \frac{1}{2n} \;\Rightarrow\; n_C = n_D = 4n \]</li>
+      <li><h4>Rede p, caminho só A</h4>
+        <figure class="fig-m"><div data-fig="abcd" data-st='{"dim":true,"pa":"hot"}'></div></figure>
+        <p>Q<sub>PA</sub> sozinho já liga \(V_{DD}\) a Y. Um transistor só, igual ao do inversor: \(p_A = p\).</p></li>
+      <li><h4>Rede p, caminho B–(C ou D)</h4>
+        <figure class="fig-m"><div data-fig="abcd" data-st='{"dim":true,"pb":"hot","pc":"hot"}'></div></figure>
+        <p>B em série com C <em>ou</em> D. O pior caso é só um dos dois conduzir, o que dá 2 transistores em série:</p>
+        \[ \frac{1}{p_B} + \frac{1}{p_C} = \frac{1}{p} \;\Rightarrow\; p_B = p_C = p_D = 2p \]
+        <figure class="fig-m"><div data-fig="abcd-sz"></div><figcaption>Figura 1 com os W/L do gabarito, em cobre.</figcaption></figure></li>
+    </ol>
+    <div class="resp"><span class="rt">Resposta</span><p>\(p_A = p;\ p_B = p_C = p_D = 2p;\ n_A = n_B = 2n;\ n_C = n_D = 4n\).</p></div>
+    <p class="extra">A solução não é única. \(n_A = 3n,\ n_B = 1{,}5n,\ n_C = n_D = 3n\) também satisfaz os dois caminhos e gasta um pouco menos de área. Na prova, vale a do gabarito: dobra-se tudo que está em série com 2 e ajusta-se o caminho mais longo.</p>
+  </details>
+</article>
+
+<!-- ============ L4 ============ -->
+<article class="card" id="l4">
+  <div class="card-top"><span class="num">Lista · Questão 4</span><span>pseudo-NMOS · V<sub>OL</sub> · potência estática</span></div>
+  <h3>Projeto de inversor pseudo-NMOS com \(V_{OL} = 0{,}1\ \text{V}\)</h3>
+  <p>Projete um inversor pseudo-NMOS com \(V_{OL} = 0{,}1\ \text{V}\). Qual o valor de \((W/L)_p\)? Calcule a dissipação de potência estática.</p>
+  <ul class="dados">
+    <li>\(V_{DD} = 2{,}5\ \text{V}\)</li><li>\(|V_t| = 0{,}4\ \text{V}\)</li><li>\(k_n' = 4k_p' = 120\ \mu\text{A/V}^2\)</li><li>\((W/L)_n = 0{,}375\,\mu\text{m}/0{,}25\,\mu\text{m}\)</li>
+  </ul>
+  <figure class="fig-s"><div data-fig="pseudo-inv"></div><figcaption>Inversor pseudo-NMOS: o pMOS tem a porta no terra e fica sempre ligado.</figcaption></figure>
+
+  <details class="res"><summary>Resolução passo a passo</summary>
+    <ol class="passos">
+      <li><h4>Valores derivados</h4>
+        \[ k_p' = \frac{120}{4} = 30\ \mu\text{A/V}^2,\qquad \left(\tfrac{W}{L}\right)_n = \frac{0{,}375}{0{,}25} = 1{,}5 \]</li>
+      <li><h4>A situação de \(V_{OL}\): entrada alta</h4>
+        <figure class="fig-s"><div data-fig="pseudo-inv" data-st='{"qp":"hot","qn":"hot","chips":[[30,166,"v_I = 2,5 V"],[176,124,"v_O = 0,1 V","hot"]]}'></div></figure>
+        <p>Com \(v_I = V_{DD} = 2{,}5\ \text{V}\), Q<sub>N</sub> liga e puxa a saída para baixo. Mas Q<sub>P</sub> está <b>sempre ligado</b> (porta no terra) e continua puxando para cima. A saída fica onde as duas correntes se igualam: é o \(V_{OL}\). Queremos que seja 0,1 V.</p>
+        <div class="tbl-wrap"><table class="t">
+          <tr><th>Transistor</th><th>fonte</th><th>porta</th><th>dreno</th><th>controle</th><th>canal</th></tr>
+          <tr><td>Q<sub>N</sub></td><td>0 V</td><td>2,5 V</td><td>0,1 V</td><td>\(v_{GS} = 2{,}5\)</td><td>\(v_{DS} = 0{,}1\)</td></tr>
+          <tr><td>Q<sub>P</sub></td><td>2,5 V</td><td>0 V</td><td>0,1 V</td><td>\(v_{SG} = 2{,}5\)</td><td>\(v_{SD} = 2{,}4\)</td></tr>
+        </table></div></li>
+      <li><h4>Região de cada transistor</h4>
+        <div class="cmp" data-h="Q<sub>N</sub>" data-l1="v<sub>DS</sub>" data-v1="0.1" data-l2="v<sub>GS</sub> − V<sub>t</sub>" data-v2="2.1" data-max="2.5"></div>
+        <div class="cmp" data-h="Q<sub>P</sub>" data-l1="|v<sub>SD</sub>|" data-v1="2.4" data-l2="|v<sub>SG</sub>| − |V<sub>t</sub>|" data-v2="2.1" data-max="2.5"></div></li>
+      <li><h4>Igualar as correntes</h4>
+        \[ \underbrace{\tfrac12\cdot 30\mu\cdot\left(\tfrac{W}{L}\right)_p (2{,}1)^2}_{\text{Q}_P\ \text{saturado}} = \underbrace{120\mu\cdot 1{,}5\left[2{,}1\cdot 0{,}1 - \tfrac{0{,}1^2}{2}\right]}_{\text{Q}_N\ \text{triodo}} \]
+        \[ 66{,}15\mu\cdot\left(\tfrac{W}{L}\right)_p = 180\mu\cdot 0{,}205 = 36{,}9\ \mu\text{A} \;\Rightarrow\; \left(\tfrac{W}{L}\right)_p \approx 0{,}56 \]
+        <div class="val">\((W/L)_p \approx \) <b>0,56</b></div></li>
+      <li><h4>Potência estática</h4>
+        <p>Com a saída em baixo, a corrente \(I_D = 36{,}9\ \mu\text{A}\) circula o tempo todo de \(V_{DD}\) ao terra, pelos dois transistores (é o caminho em cobre da figura acima):</p>
+        \[ P_{\text{estática}} = V_{DD}\, I_D = 2{,}5 \times 36{,}9\ \mu\text{A} \approx 92\ \mu\text{W} \]
+        <div class="val">\(P \approx \) <b>92 µW</b></div>
+        <p class="extra">Com a saída em alto, Q<sub>N</sub> está cortado e não há corrente. Se a saída passa metade do tempo em baixo, a média é cerca de 46 µW.</p></li>
+    </ol>
+    <div class="resp"><span class="rt">Resposta (com \(V_{DD} = 2{,}5\ \text{V}\) do enunciado)</span><p>\((W/L)_p \approx 0{,}56\), \(I_D \approx 36{,}9\ \mu\text{A}\) e \(P_{\text{estática}} \approx 92\ \mu\text{W}\).</p></div>
+    <div class="aviso"><span class="rt">Atenção ao gabarito</span>
+      <p>O gabarito usa \(V_{DD} = 5\ \text{V}\) nas contas (escreve \((-5-(-0{,}4))^2\) e \((5 - 0{,}4)\)), embora o enunciado diga 2,5 V. Com 5 V, o resultado seria \((W/L)_p = 0{,}258\), mas ele imprime «25,8». Depois calcula a potência com 2,5 V: \(2{,}5 \times 81{,}9\ \mu\text{A} = 0{,}205\ \text{mW}\). Com 5 V coerente, seria 0,41 mW.</p>
+      <p>Na prova, use o \(V_{DD}\) do enunciado e mostre a verificação das regiões. O método é idêntico nos dois casos.</p></div>
+  </details>
+</article>
+
+<!-- ============ L5 ============ -->
+<article class="card" id="l5">
+  <div class="card-top"><span class="num">Lista · Questão 5</span><span>pseudo-NMOS · síntese</span></div>
+  <h3>Circuito pseudo-NMOS para \(Y = \overline{A(B+CD)}\)</h3>
+  <p>Esboce o circuito pseudo-NMOS que realize a função \(Y = \overline{A(B+CD)}\).</p>
+  <details class="res"><summary>Resolução passo a passo</summary>
+    <ol class="passos">
+      <li><h4>Rede n idêntica à do CMOS</h4>
+        <figure class="fig-m"><div data-fig="pseudo-abcd" data-st='{"qp":"dim","na":"hot","nb":"hot","nc":"hot","nd":"hot"}'></div></figure>
+        <p>A lógica fica toda na rede pull-down, que é a mesma da questão 2: Q<sub>NA</sub> em série com [Q<sub>NB</sub> ∥ (Q<sub>NC</sub>–Q<sub>ND</sub>)]. E vira série, OU vira paralelo.</p></li>
+      <li><h4>Rede p trocada por um único pMOS</h4>
+        <figure class="fig-m"><div data-fig="pseudo-abcd" data-st='{"qp":"hot","na":"dim","nb":"dim","nc":"dim","nd":"dim"}'></div></figure>
+        <p>No lugar da rede dual entra <b>um só pMOS com a porta no terra</b>: \(v_{SG} = V_{DD}\) sempre, então ele está sempre ligado e funciona como carga. Quando a rede n não conduz, ele leva Y a \(V_{DD}\).</p></li>
+      <li><h4>O que acontece quando Y = 0</h4>
+        <figure class="fig-m"><div data-fig="pseudo-abcd" data-st='{"qp":"hot","na":"hot","nb":"hot","nc":"off","nd":"off","chips":[[230,156,"Y ≈ V_{OL}","hot"],[10,300,"A = 1, B = 1"]]}'></div></figure>
+        <p>Com A = B = 1, a rede n conduz e «vence» o pMOS, levando Y a um \(V_{OL}\) baixo, mas não zero. Enquanto isso, passa corrente <b>o tempo todo</b> de \(V_{DD}\) ao terra (caminho em cobre). Para o \(V_{OL}\) ficar baixo, a rede n é dimensionada mais forte que o pMOS, como na questão 4.</p></li>
+      <li><h4>Custo e benefício</h4>
+        <p>São N + 1 = 5 transistores, contra 8 no CMOS. O preço é corrente estática sempre que \(Y = 0\), e um \(V_{OL}\) que não chega a zero.</p>
+        <figure class="fig-m"><div data-fig="pseudo-abcd"></div><figcaption>Porta pseudo-NMOS: carga pMOS sempre ligada mais a rede n da função.</figcaption></figure></li>
+    </ol>
+  </details>
+</article>
+
+<!-- ============ L6 ============ -->
+<article class="card" id="l6">
+  <div class="card-top"><span class="num">Lista · Questão 6</span><span>análise de rede · dualidade</span></div>
+  <h3>Trocar pMOS por nMOS e \(V_{DD}\) por terra: que função sai?</h3>
+  <p>Considere os circuitos da Figura 2 com todos os PMOS trocados por NMOS, todos os NMOS por PMOS, e com as ligações de terra e \(V_{DD}\) invertidas. Quais serão as funções nas saídas \(Y\)?</p>
+  <div class="figs dois">
+    <figure><div data-fig="f2a"></div><figcaption>Figura 2(a) original</figcaption></figure>
+    <figure><div data-fig="f2b"></div><figcaption>Figura 2(b) original</figcaption></figure>
+  </div>
+  <details class="res"><summary>Resolução passo a passo</summary>
+    <ol class="passos">
+      <li><h4>Entender os originais</h4>
+        <p><b>(b)</b> é uma NOR padrão: dois pMOS em série até \(V_{DD}\) e dois nMOS em paralelo ao terra. \(Y = 1\) só com \(A = B = 0\).</p>
+        <p><b>(a)</b> também é uma NOR, ligada de um jeito diferente: o nMOS de A puxa o nó X, não Y. Veja o caso \(A = 1,\ B = 0\):</p>
+        <figure class="fig-m"><div data-fig="f2a" data-st='{"ta":"off","tb":"hot","ba":"hot","bb":"off","chips":[[262,52,"Y ≈ |V_{tp}|","hot"],[4,190,"A = 1, B = 0"]]}'></div></figure>
+        <p>O nMOS de A leva X a 0, e Y vai a 0 passando pelo pMOS de B. Um pMOS passa mal o 0: ele corta quando \(v_{SG}\) cai a \(|V_{tp}|\), então Y fica em \(\approx |V_{tp}|\). É um 0 degradado.</p></li>
+      <li><h4>Aplicar a troca</h4>
+        <div class="regra"><span class="rt">O que muda</span>
+          <p>Os transistores do caminho horizontal viram <b>nMOS</b>, e o caminho começa no <b>terra</b>. Os de baixo viram <b>pMOS</b> ligados a <b>\(V_{DD}\)</b>. Série e paralelo continuam nos mesmos lugares.</p>
+          <p>Um nMOS conduz com 1 na porta; um pMOS conduz com 0.</p></div>
+        <div class="figs dois">
+          <figure><div data-fig="f2a-sw"></div><figcaption>(a) depois da troca</figcaption></figure>
+          <figure><div data-fig="f2b-sw"></div><figcaption>(b) depois da troca</figcaption></figure>
+        </div></li>
+      <li><h4>(a) trocado, entrada por entrada</h4>
+        <div class="figs dois">
+          <figure><div data-fig="f2a-sw" data-st='{"ta":"off","tb":"off","ba":"hot","bb":"hot","chips":[[270,52,"Y = 1","hot"],[4,190,"A = 0, B = 0"]]}'></div><figcaption>Os dois pMOS ligam; o de B leva Y a \(V_{DD}\).</figcaption></figure>
+          <figure><div data-fig="f2a-sw" data-st='{"ta":"off","tb":"hot","ba":"hot","bb":"off","chips":[[262,52,"Y = 1 (fraco)","hot"],[4,190,"A = 0, B = 1"]]}'></div><figcaption>pMOS de A leva X a \(V_{DD}\); o nMOS de B passa para Y um 1 degradado.</figcaption></figure>
+          <figure><div data-fig="f2a-sw" data-st='{"ta":"hot","tb":"off","ba":"off","bb":"hot","chips":[[270,52,"Y = 1","hot"],[4,190,"A = 1, B = 0"]]}'></div><figcaption>O pMOS de B liga Y a \(V_{DD}\).</figcaption></figure>
+          <figure><div data-fig="f2a-sw" data-st='{"ta":"hot","tb":"hot","ba":"off","bb":"off","chips":[[270,52,"Y = 0","hot"],[4,190,"A = 1, B = 1"]]}'></div><figcaption>Os dois nMOS em série ligam Y ao terra.</figcaption></figure>
+        </div>
+        <div class="tbl-wrap"><table class="t">
+          <tr><th>A</th><th>B</th><th>Y</th></tr>
+          <tr><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>0</td><td>1</td><td>1 <span class="extra">(\(V_{DD} - V_{tn}\))</span></td></tr>
+          <tr><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td></tr>
+        </table></div>
+        <p>\(Y = \bar A + \bar B = \overline{AB}\): uma <b>NAND</b>, com o 1 degradado no caso A = 0, B = 1.</p></li>
+      <li><h4>(b) trocado</h4>
+        <figure class="fig-m"><div data-fig="f2b-sw" data-st='{"ta":"hot","tb":"hot","ba":"off","bb":"off","chips":[[262,52,"Y = 0","hot"],[4,190,"A = 1, B = 1"]]}'></div></figure>
+        <p>Fica a NAND padrão: dois nMOS em série até o terra e dois pMOS em paralelo de \(V_{DD}\) até Y. Só com A = B = 1 a série conduz e Y vai a 0. Basta uma entrada em 0 para um pMOS levar Y a \(V_{DD}\). \(Y = \overline{AB}\), com níveis completos.</p></li>
+    </ol>
+    <div class="resp"><span class="rt">Resposta</span><p>As duas saídas passam a ser \(Y = \overline{AB}\) (NAND). Os originais eram NOR: a troca de tipos e de trilhos transforma uma função na sua dual.</p></div>
+    <p class="extra">O gabarito diz que (b) é «idealmente uma NAND, antes e depois». O original (b) é, na verdade, a NOR padrão. A resposta pedida, que é a função <em>depois</em> da troca, é NAND nos dois casos, como no gabarito.</p>
+  </details>
+</article>
+
+<!-- ============ L7 ============ -->
+<article class="card" id="l7">
+  <div class="card-top"><span class="num">Lista · Questão 7</span><span>lógica dinâmica</span></div>
+  <h3>Portas dinâmicas: inversora, NE, NOU e \(\overline{AB + CD}\)</h3>
+  <p>Esboce os circuitos completos para as portas INVERSORA, NE e NOU (as duas últimas com duas entradas) e um circuito para \(\overline{Y} = AB + CD\).</p>
+  <details class="res"><summary>Resolução passo a passo</summary>
+    <ol class="passos">
+      <li><h4>Estrutura comum da porta dinâmica</h4>
+        <p>Um pMOS de pré-carga Q<sub>p</sub> (porta em φ) no topo, a rede n da função no meio e um nMOS de avaliação Q<sub>e</sub> (porta em φ) no pé. A rede n é montada como no CMOS: E vira série, OU vira paralelo.</p></li>
+      <li><h4>Fase 1, φ = 0: pré-carga</h4>
+        <figure class="fig-s"><div data-fig="dyn-nand" data-st='{"ph":"pre","chips":[[124,88,"Y → V_{DD}","hot"]]}'></div></figure>
+        <p>Q<sub>p</sub> liga (porta em 0) e Q<sub>e</sub> corta (porta em 0). \(C_L\) carrega até \(Y = V_{DD}\). Como Q<sub>e</sub> está cortado, não há caminho ao terra, seja qual for a entrada.</p></li>
+      <li><h4>Fase 2, φ = 1: avaliação</h4>
+        <div class="figs dois">
+          <figure><div data-fig="dyn-nand" data-st='{"ph":"aval","pdn":"hot","chips":[[124,88,"Y → 0","hot"]]}'></div><figcaption>A = B = 1: a rede conduz e Y descarrega.</figcaption></figure>
+          <figure><div data-fig="dyn-nand" data-st='{"ph":"aval","pdn":"off","chips":[[124,88,"Y fica em V_{DD}"]]}'></div><figcaption>Alguma entrada em 0: Y fica guardado no capacitor.</figcaption></figure>
+        </div>
+        <p>Q<sub>p</sub> corta e Q<sub>e</sub> liga. Se a rede n conduzir, Y descarrega para 0. Se não conduzir, Y continua em \(V_{DD}\), guardado em \(C_L\).</p></li>
+      <li><h4>Rede n de cada porta</h4>
+        <p>Inversora: só A. NE: A em série com B. NOU: A em paralelo com B. \(\overline{AB+CD}\): (A série B) em paralelo com (C série D).</p>
+        <div class="figs">
+          <figure><div data-fig="dyn-inv"></div><figcaption>\(Y = \bar A\)</figcaption></figure>
+          <figure><div data-fig="dyn-nand"></div><figcaption>\(Y = \overline{AB}\)</figcaption></figure>
+          <figure><div data-fig="dyn-nor"></div><figcaption>\(Y = \overline{A + B}\)</figcaption></figure>
+          <figure><div data-fig="dyn-aoi"></div><figcaption>\(Y = \overline{AB + CD}\)</figcaption></figure>
+        </div></li>
+    </ol>
+    <p class="extra">Cada porta usa N + 2 transistores. Durante a avaliação, as entradas não podem mudar, porque a saída já descarregada não tem como voltar a 1 antes da próxima pré-carga.</p>
+  </details>
+</article>
+
+<!-- ============ L8 ============ -->
+<article class="card" id="l8">
+  <div class="card-top"><span class="num">Lista · Questão 8</span><span>lógica dinâmica · tempo de subida da pré-carga</span></div>
+  <h3>NE dinâmica: tempo de subida na pré-carga</h3>
+  <p>Porta NE dinâmica de duas entradas. Considere a pré-carga com a porta de Q<sub>p</sub> em 0 V e \(C_L\) totalmente descarregado em \(t = 0\). Calcule o tempo de subida de 10% a 90% de 3 V usando a corrente em \(v_Y = 0{,}3\ \text{V}\) e em \(v_Y = 2{,}7\ \text{V}\), com \(t_r = C_L(2{,}7 - 0{,}3)/I_{av}\).</p>
+  <ul class="dados">
+    <li>\(k_n' = 3k_p' = 75\ \mu\text{A/V}^2\)</li><li>\(V_{tn} = -V_{tp} = 0{,}8\ \text{V}\)</li><li>\(V_{DD} = 3\ \text{V}\)</li><li>nMOS: \(1{,}2\,\mu\text{m}/0{,}8\,\mu\text{m}\)</li><li>Q<sub>p</sub>: \(2{,}4\,\mu\text{m}/0{,}8\,\mu\text{m}\)</li><li>\(C_L = 15\ \text{fF}\)</li>
+  </ul>
+  <details class="res"><summary>Resolução passo a passo</summary>
+    <ol class="passos">
+      <li><h4>Quem trabalha na subida</h4>
+        <figure class="fig-s"><div data-fig="dyn-nand" data-st='{"ph":"pre","tags":[[104,40,"S","end"],[104,94,"D","end"],[80,52,"G","end"]],"chips":[[128,22,"3 V"],[6,82,"φ = 0 V"],[124,88,"Y = v_Y","hot"]]}'></div></figure>
+        <p>Na pré-carga (φ = 0), Q<sub>e</sub> está cortado e só Q<sub>p</sub> carrega \(C_L\). As dimensões dos nMOS não entram nesta conta.</p>
+        <ul>
+          <li><b>Fonte (S):</b> \(V_{DD} = 3\ \text{V}\) (terminal de maior tensão do pMOS).</li>
+          <li><b>Porta (G):</b> φ = 0 V.</li>
+          <li><b>Dreno (D):</b> a saída, em \(v_Y\), que sobe de 0 a 3 V.</li>
+        </ul>
+        \[ k_p' = 75/3 = 25\ \mu\text{A/V}^2,\quad (W/L)_p = \tfrac{2{,}4}{0{,}8} = 3,\quad v_{SG} = 3\ \text{V},\quad v_{SG} - |V_{tp}| = 2{,}2\ \text{V},\quad v_{SD} = 3 - v_Y \]</li>
+      <li><h4>Em \(v_Y = 0{,}3\ \text{V}\) (10%)</h4>
+        <div class="cmp" data-l1="|v<sub>SD</sub>| = 3 − 0,3" data-v1="2.7" data-l2="|v<sub>SG</sub>| − |V<sub>tp</sub>|" data-v2="2.2" data-max="3"></div>
+        \[ i_{DP} = \tfrac12\cdot 25\mu\cdot 3\cdot (2{,}2)^2 = 181{,}5\ \mu\text{A} \]</li>
+      <li><h4>Em \(v_Y = 2{,}7\ \text{V}\) (90%)</h4>
+        <div class="cmp" data-l1="|v<sub>SD</sub>| = 3 − 2,7" data-v1="0.3" data-l2="|v<sub>SG</sub>| − |V<sub>tp</sub>|" data-v2="2.2" data-max="3"></div>
+        \[ i_{DP} = 25\mu\cdot 3\left[2{,}2\cdot 0{,}3 - \tfrac{0{,}3^2}{2}\right] = 75\mu \cdot 0{,}615 = 46{,}1\ \mu\text{A} \]</li>
+      <li><h4>Corrente média e tempo de subida</h4>
+        \[ I_{av} = \frac{181{,}5 + 46{,}1}{2} \approx 114\ \mu\text{A} \qquad t_r = \frac{15\ \text{fF}\cdot(2{,}7 - 0{,}3)}{114\ \mu\text{A}} = \frac{36\ \text{fC}}{114\ \mu\text{A}} \approx 316\ \text{ps} \]
+        <div class="val">\(t_r \approx \) <b>316 ps</b></div>
+        <figure class="fig-m"><div data-fig="l8-ip"></div><figcaption>Corrente de Q<sub>p</sub> em função de \(v_Y\) durante a pré-carga. Ele sai da saturação em \(v_Y = 0{,}8\ \text{V}\).</figcaption></figure>
+        <div class="lab" data-lab="l8"></div></li>
+    </ol>
+    <div class="resp"><span class="rt">Resposta</span><p>\(i(0{,}3\ \text{V}) = 181{,}5\ \mu\text{A}\), \(i(2{,}7\ \text{V}) = 46{,}1\ \mu\text{A}\), \(I_{av} \approx 114\ \mu\text{A}\) e \(t_r \approx 316\ \text{ps}\).</p></div>
+  </details>
+</article>
+
+<!-- ============ L9 ============ -->
+<article class="card" id="l9">
+  <div class="card-top"><span class="num">Lista · Questão 9</span><span>memória · SRAM</span></div>
+  <h3>Ciclos de leitura e escrita da SRAM de 6 transistores</h3>
+  <p>Explique detalhadamente os ciclos de leitura e escrita de uma célula de memória RAM estática (itens 11.4 e 11.5 do livro).</p>
+  <figure class="fig-l"><div data-fig="sram"></div><figcaption>Célula SRAM 6T, com a mesma numeração da questão 3 da prova: Q<sub>1</sub>–Q<sub>2</sub> e Q<sub>3</sub>–Q<sub>4</sub> formam os inversores, e Q<sub>5</sub>, Q<sub>6</sub> são os transistores de acesso.</figcaption></figure>
+  <details class="res"><summary>Resolução passo a passo</summary>
+    <ol class="passos">
+      <li><h4>A célula</h4>
+        <p>Dois inversores CMOS em realimentação cruzada (Q<sub>1</sub>/Q<sub>2</sub> e Q<sub>3</sub>/Q<sub>4</sub>) formam um latch com dois estados estáveis: \(Q = 1, \bar Q = 0\) ou o contrário. Os transistores de acesso Q<sub>5</sub> e Q<sub>6</sub> ligam \(\bar Q\) e \(Q\) às linhas de bit \(\bar B\) e \(B\) quando a word line W sobe. Enquanto W = 0, a célula fica isolada e guarda o dado indefinidamente, sem refresh.</p></li>
+      <li><h4>Leitura: pré-carga</h4>
+        <figure class="fig-l"><div data-fig="sram" data-st='{"chips":[[36,206,"V_{DD}/2","hot"],[446,206,"V_{DD}/2","hot"]]}'></div></figure>
+        <p>Antes de acessar, as duas linhas de bit são pré-carregadas e equalizadas em \(V_{DD}/2\). As capacitâncias \(C_B\) são grandes, porque cada linha atende uma coluna inteira. W ainda está em 0.</p></li>
+      <li><h4>Leitura: acesso (célula guardando Q = 1)</h4>
+        <figure class="fig-l"><div data-fig="sram" data-st='{"dim":true,"p5":"hot","p6":"hot","chips":[[36,206,"~B desce","hot"],[438,206,"B sobe","hot"],[112,200,"~Q = 0"],[380,136,"Q = 1"]]}'></div></figure>
+        <p>W sobe para \(V_{DD}\) e Q<sub>5</sub>, Q<sub>6</sub> ligam:</p>
+        <ul>
+          <li>Do lado de \(Q\): a corrente sai de \(V_{DD}\) por Q<sub>4</sub> e Q<sub>6</sub> e carrega \(C_B\). A linha \(B\) <b>sobe</b>.</li>
+          <li>Do lado de \(\bar Q\): a corrente sai de \(C_{\bar B}\) por Q<sub>5</sub> e Q<sub>1</sub> para o terra. A linha \(\bar B\) <b>desce</b>.</li>
+        </ul>
+        <p>Surge uma diferença \(\Delta V\) entre as linhas. Ela cresce devagar, porque a corrente da célula é pequena e \(C_B\) é grande: \(\Delta V \approx 2 I\,\Delta t / C_B\), como na questão 3 da prova.</p></li>
+      <li><h4>Leitura: amplificador sensor</h4>
+        <p>Quando \(\Delta V\) atinge algumas centenas de mV, o amplificador sensor (um latch diferencial) é ativado e regenera a diferença até os níveis completos: \(B \to V_{DD}\), \(\bar B \to 0\). É isso que torna a leitura rápida: não se espera a linha inteira variar.</p></li>
+      <li><h4>Restrição de leitura</h4>
+        <figure class="fig-l"><div data-fig="sram" data-st='{"dim":true,"q5":"hot","q1":"hot","chips":[[60,284,"~Q sobe um pouco","hot"]]}'></div></figure>
+        <p>Durante o acesso, \(\bar Q\) sobe um pouco: Q<sub>5</sub> puxa para cima (vindo de \(\bar B\)) e Q<sub>1</sub> puxa para baixo. É um divisor. Essa elevação precisa ficar abaixo do limiar do inversor Q<sub>3</sub>/Q<sub>4</sub>, senão a leitura apaga o dado. Por isso <b>Q<sub>1</sub> é dimensionado mais forte que Q<sub>5</sub></b>. Na prova, \(\bar Q\) sobe de 0 para 1,0 V e não chega a virar a célula.</p></li>
+      <li><h4>Escrita</h4>
+        <figure class="fig-l"><div data-fig="sram" data-st='{"dim":true,"p6":"hot","chips":[[438,206,"B = 0","hot"],[36,206,"~B = V_{DD}"],[380,136,"Q → 0","hot"]]}'></div></figure>
+        <p>Os circuitos de escrita forçam as linhas para níveis completos e complementares. Para gravar 0 numa célula que guarda 1, faz-se \(B = 0\) e \(\bar B = V_{DD}\), e então W sobe.</p>
+        <p>O nó \(Q\), em \(V_{DD}\), é puxado para baixo por Q<sub>6</sub> em direção a \(B = 0\), contra Q<sub>4</sub>, que tenta mantê-lo alto. Quando \(v_Q\) cai abaixo do limiar do inversor Q<sub>1</sub>/Q<sub>2</sub>, a realimentação positiva completa a virada: \(\bar Q\) sobe, o que corta Q<sub>4</sub> e liga Q<sub>3</sub>, e o latch troca de estado.</p></li>
+      <li><h4>Restrição de escrita e fim do ciclo</h4>
+        <p><b>Q<sub>6</sub> precisa vencer Q<sub>4</sub></b>: o acesso tem de ser mais forte que o pull-up pMOS. Depois que a célula virou, W desce, a célula se isola com o novo dado e as linhas voltam a ser pré-carregadas.</p></li>
+    </ol>
+    <div class="resp"><span class="rt">Resumo</span><p><strong>Leitura:</strong> pré-carga em \(V_{DD}/2\), W sobe, a célula desequilibra as linhas (\(\Delta V\) pequeno), o amplificador sensor regenera. Exige Q<sub>1</sub> mais forte que Q<sub>5</sub>.<br><strong>Escrita:</strong> as linhas são forçadas a 0 e \(V_{DD}\), W sobe, o lado em 1 é puxado abaixo do limiar e o latch vira. Exige Q<sub>6</sub> mais forte que Q<sub>4</sub>.</p></div>
+  </details>
+</article>
+
+<!-- ============ L10 ============ -->
+<article class="card" id="l10">
+  <div class="card-top"><span class="num">Lista · Questão 10</span><span>organização de memória</span></div>
+  <h3>Bits de endereço de uma RAM de 256 Mbit em 16 blocos</h3>
+  <p>Uma pastilha RAM de 256 Mbit com leitura de 16 bits emprega uma configuração de 16 blocos com conjuntos de células quadradas. Quantos bits de endereço são necessários para o decodificador de bloco, o decodificador de linhas e o decodificador de colunas?</p>
+  <details class="res"><summary>Resolução passo a passo</summary>
+    <ol class="passos">
+      <li><h4>Total em potência de 2</h4>
+        <p>Endereços são binários, então tudo fica mais fácil em potências de 2:</p>
+        \[ 256\ \text{Mbit} = 2^8 \cdot 2^{20} = 2^{28}\ \text{bits} \]</li>
+      <li><h4>Decodificador de bloco</h4>
+        <p>Para escolher 1 entre 16 blocos são precisos \(\log_2 16 = 4\) bits.</p>
+        \[ 16 = 2^4\ \text{blocos} \Rightarrow 4\ \text{bits};\qquad \text{cada bloco: } 2^{28}/2^4 = 2^{24} = 16\ \text{Mbit} \]</li>
+      <li><h4>Bloco quadrado</h4>
+        <p>Quadrado quer dizer o mesmo número de linhas e de colunas. Dividimos o expoente ao meio: \(2^{24} = 2^{12} \times 2^{12}\), ou seja, 4096 linhas por 4096 colunas.</p>
+        \[ \text{linhas: } 2^{12} \Rightarrow 12\ \text{bits};\qquad \text{colunas: } 2^{12} \Rightarrow 12\ \text{bits} \]</li>
+      <li><h4>Montar o endereço</h4>
+        <div class="addr"><span class="a1"><b>4</b>bloco</span><span class="a2"><b>12</b>linha</span><span class="a3"><b>12</b>coluna</span></div>
+        \[ 4 + 12 + 12 = 28\ \text{bits} \]</li>
+    </ol>
+    <div class="resp"><span class="rt">Resposta (gabarito)</span><p>Bloco: 4 bits. Linhas: 12 bits. Colunas: 12 bits. Total: 28 bits.</p></div>
+    <p class="extra">Observação: se cada acesso entrega 16 bits de uma vez, o decodificador de colunas escolhe grupos de 16 colunas: \(4096/16 = 256 = 2^8\), ou seja, 8 bits. O endereço total cai para \(4 + 12 + 8 = 24\) bits, já que \(2^{28}/16 = 2^{24}\) palavras. O gabarito ignora esse detalhe e responde 28. Na prova, se aparecer, vale registrar as duas leituras.</p>
+  </details>
+</article>
+
+<!-- ============ L11 ============ -->
+<article class="card" id="l11">
+  <div class="card-top"><span class="num">Lista · Questão 11</span><span>ROM · programação</span></div>
+  <h3>ROM de 8 palavras × 4 bits com os dígitos de 8543859</h3>
+  <p>Dada uma ROM com 8 palavras de 4 bits (\(B_3B_2B_1B_0\), \(B_3\) o mais significativo), converta cada dígito de 8543859 em binário e programe a ROM fazendo \(8543859 = W_7W_6W_5W_4W_3W_2W_1\), onde \(W_1\) é o algarismo menos significativo.</p>
+  <details class="res"><summary>Resolução passo a passo</summary>
+    <ol class="passos">
+      <li><h4>Associar dígitos às palavras</h4>
+        <p>Lendo da direita para a esquerda: \(W_1 = 9,\ W_2 = 5,\ W_3 = 8,\ W_4 = 3,\ W_5 = 4,\ W_6 = 5,\ W_7 = 8\). O número tem 7 dígitos e a ROM tem 8 palavras, então \(W_0\) fica livre.</p></li>
+      <li><h4>Converter cada dígito (BCD de 4 bits)</h4>
+        <div class="tbl-wrap"><table class="t">
+          <tr><th>Palavra</th><th>Dígito</th><th>B<sub>3</sub></th><th>B<sub>2</sub></th><th>B<sub>1</sub></th><th>B<sub>0</sub></th></tr>
+          <tr><td>W<sub>7</sub></td><td>8</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>W<sub>6</sub></td><td>5</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>W<sub>5</sub></td><td>4</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>W<sub>4</sub></td><td>3</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+          <tr><td>W<sub>3</sub></td><td>8</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>W<sub>2</sub></td><td>5</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>W<sub>1</sub></td><td>9</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>W<sub>0</sub></td><td>—</td><td colspan="4">livre (sem transistores: lê 1111)</td></tr>
+        </table></div></li>
+      <li><h4>Como a ROM MOS guarda cada bit (item 11.6)</h4>
+        <figure class="fig-l"><div data-fig="rom" data-st='{"sel":3}'></div><figcaption>Lendo W<sub>3</sub>: só a word line 3 sobe. Os nMOS dessa linha ligam e puxam B<sub>2</sub>, B<sub>1</sub> e B<sub>0</sub> para 0. B<sub>3</sub>, sem transistor, fica em 1 pelo pMOS de carga.</figcaption></figure>
+        <p>Cada linha de bit tem um pMOS de carga com a porta no terra, sempre ligado, que a mantém em 1. O decodificador sobe só a word line selecionada. Onde há um nMOS no cruzamento, ele liga e puxa a linha de bit para 0. Onde não há transistor, a linha fica em 1. A saída de W<sub>3</sub> é 1000 = 8 ✓.</p>
+        <div class="regra"><span class="rt">Regra</span><p>Programar a ROM é <b>colocar um nMOS em cada posição que guarda 0</b>. Posição com 1 fica vazia.</p></div></li>
+      <li><h4>Mapa de transistores</h4>
+        <p>W<sub>7</sub>: B<sub>2</sub>, B<sub>1</sub>, B<sub>0</sub> · W<sub>6</sub>: B<sub>3</sub>, B<sub>1</sub> · W<sub>5</sub>: B<sub>3</sub>, B<sub>1</sub>, B<sub>0</sub> · W<sub>4</sub>: B<sub>3</sub>, B<sub>2</sub> · W<sub>3</sub>: B<sub>2</sub>, B<sub>1</sub>, B<sub>0</sub> · W<sub>2</sub>: B<sub>3</sub>, B<sub>1</sub> · W<sub>1</sub>: B<sub>2</sub>, B<sub>1</sub>.</p>
+        <figure class="fig-l"><div data-fig="rom"></div><figcaption>Cada quadrado em cobre é um nMOS (bit 0). O cruzamento vazio fica em 1 pelo pMOS de carga da coluna.</figcaption></figure></li>
+    </ol>
+  </details>
+</article>
+
+<!-- ================================================================== -->
+<div class="secao" id="prova"><h2>Prova P3 · 2025</h2><p>Questões refeitas, com comentário sobre a resolução manuscrita fotografada</p></div>
+
+<!-- ============ P1 ============ -->
+<article class="card pv" id="p1">
+  <div class="card-top"><span class="num">Prova P3 · 2025</span><span>inversor CMOS</span></div>
+  <div class="enun-prova">
+  <p><strong>Questão 01 (1,5 pontos):</strong> Dado o Inversor CMOS conforme indicado na figura abaixo e sabendo-se que \(k_p' = 2\ \text{mA/V}^2\), \(k_n' = 3\ \text{mA/V}^2\), \((W/L)_P = 2\), \((W/L)_N = 3\), \(\lambda = 0\), \(V_{DD} = 7\ \text{V}\) e \(|V_{tp}| = |V_{tn}| = 1\ \text{V}\),</p>
+  <figure class="fig-s"><div data-fig="inv-prova"></div></figure>
+  <p>Sabendo-se que:</p>
+  <div class="formulario"><span class="rt">Formulário</span>
+    \[ i_D = k'\,\frac{W}{L}\left[(v_{GS} - V_t)\,v_{DS} - \frac{v_{DS}^2}{2}\right] \qquad \text{para } |v_{DS}| \lt |v_{GS} - V_t| \]
+    \[ i_D = k'\,\frac{W}{L}\,\frac{(v_{GS} - V_t)^2}{2}\,(1 + \lambda v_{DS}) \qquad \text{para } |v_{DS}| \ge |v_{GS} - V_t| \]
+    </div>
+  <ol class="itens" type="a">
+    <li>Determine a tensão de entrada \(v_I\) para a qual ocorre a transição abrupta da tensão de saída \(v_O\) na curva de transferência \(v_O \times v_I\). <span class="pts">(0,7)</span></li>
+    <li>Determine a corrente máxima \(i_{D\text{max}}\) que passa através dos transistores pMOS e nMOS na transição de nível lógico e esboce o gráfico \(i_D \times v_I\) indicando os pontos notáveis. <span class="pts">(0,8)</span></li>
+  </ol>
+  </div>
+  <details class="res"><summary>Resolução passo a passo</summary>
+    <div class="item-h">(a) Transição abrupta <span class="pts">0,7</span></div>
+    <ol class="passos">
+      <li><h4>Reconhecer as peças</h4>
+        <figure class="fig-s"><div data-fig="inv-prova" data-st='{"chips":[[146,22,"7 V"],[146,218,"0 V"]]}'></div></figure>
+        <ul>
+          <li><b>Q<sub>P</sub></b>, em cima: a fonte está ligada em \(V_{DD} = 7\ \text{V}\).</li>
+          <li><b>Q<sub>N</sub></b>, embaixo: a fonte está no terra, 0 V.</li>
+          <li>As duas portas recebem \(v_I\). Os dois drenos se encontram na saída \(v_O\).</li>
+        </ul>
+        <p>Os dois estão em série entre \(V_{DD}\) e o terra. Com a saída parada (análise estática, C sem carregar nem descarregar), <b>a mesma corrente</b> atravessa os dois: \(i_{DP} = i_{DN}\), como indicam as setas.</p></li>
+      <li><h4>A regra para as tensões de cada transistor</h4>
+        <div class="regra"><span class="rt">Regra</span>
+          <ul>
+            <li><b>nMOS:</b> a fonte é o terminal de menor tensão (aqui, o de baixo). \(v_{GS} = V_G - V_S\) e \(v_{DS} = V_D - V_S\).</li>
+            <li><b>pMOS:</b> a fonte é o terminal de maior tensão (aqui, o de cima). Trabalhe com os módulos: \(v_{SG} = V_S - V_G\) e \(v_{SD} = V_S - V_D\).</li>
+          </ul></div>
+        <div class="tbl-wrap"><table class="t">
+          <tr><th>Transistor</th><th>fonte</th><th>porta</th><th>dreno</th><th>controle</th><th>canal</th></tr>
+          <tr><td>Q<sub>N</sub></td><td>0 V</td><td>\(v_I\)</td><td>\(v_O\)</td><td>\(v_{GS} = v_I\)</td><td>\(v_{DS} = v_O\)</td></tr>
+          <tr><td>Q<sub>P</sub></td><td>7 V</td><td>\(v_I\)</td><td>\(v_O\)</td><td>\(v_{SG} = 7 - v_I\)</td><td>\(v_{SD} = 7 - v_O\)</td></tr>
+        </table></div>
+        <p>Overdrive de cada um (tensão de controle menos o limiar): Q<sub>N</sub> tem \(v_I - 1\); Q<sub>P</sub> tem \(7 - v_I - 1 = 6 - v_I\).</p></li>
+      <li><h4>Por que a transição abrupta acontece com os dois saturados</h4>
+        <p>Com \(\lambda = 0\), a corrente de saturação não depende de \(v_{DS}\). Se os dois estão saturados, a corrente de cada um depende só de \(v_I\). A saída pode então ficar em qualquer ponto de uma faixa sem mudar a corrente, e por isso \(v_O\) «despenca» na vertical num único valor de \(v_I\). Basta igualar as duas correntes de saturação.</p>
+        <figure class="fig-s"><div data-fig="inv-prova" data-st='{"qp":"hot","qn":"hot","chips":[[2,196,"v_I = ?"]]}'></div><figcaption>Os dois conduzindo e saturados, com a mesma corrente.</figcaption></figure>
+        \[ \underbrace{\tfrac12\cdot 3\text{m}\cdot 3\,(v_I-1)^2}_{\text{Q}_N\ \text{saturado}} = \underbrace{\tfrac12\cdot 2\text{m}\cdot 2\,(6-v_I)^2}_{\text{Q}_P\ \text{saturado}} \;\Rightarrow\; 9\,(v_I-1)^2 = 4\,(6-v_I)^2 \]</li>
+      <li><h4>Resolver tirando a raiz (mais rápido que expandir)</h4>
+        \[ 3\,(v_I-1) = \pm\,2\,(6-v_I) \]
+        <ul>
+          <li>Sinal \(+\): \(3v_I - 3 = 12 - 2v_I \Rightarrow 5v_I = 15 \Rightarrow v_I = 3\ \text{V}\).</li>
+          <li>Sinal \(-\): \(3v_I - 3 = -12 + 2v_I \Rightarrow v_I = -9\ \text{V}\). Fora de 0–7 V, sem significado físico.</li>
+        </ul>
+        <div class="val">\(v_I = \) <b>3 V</b></div>
+        <p class="extra">Conferência pela fórmula: \(r = k_p/k_n = 4\text{m}/9\text{m}\), \(\sqrt r = 2/3\), e \(V_M = \dfrac{1 + \tfrac23\cdot 6}{1 + \tfrac23} = 3\ \text{V}\).</p></li>
+      <li><h4>Conferir que os dois estão mesmo saturados em 3 V</h4>
+        <p>Primeiro, cada um conduz? A tensão de controle precisa passar do limiar:</p>
+        <div class="cmp" data-m="on" data-h="Q<sub>N</sub> em v<sub>I</sub> = 3 V" data-l1="v<sub>GS</sub>" data-v1="3" data-l2="V<sub>tn</sub>" data-v2="1" data-max="7"></div>
+        <div class="cmp" data-m="on" data-h="Q<sub>P</sub> em v<sub>I</sub> = 3 V" data-l1="v<sub>SG</sub> = 7 − 3" data-v1="4" data-l2="|V<sub>tp</sub>|" data-v2="1" data-max="7"></div>
+        <p>Depois, saturação exige canal maior ou igual ao overdrive:</p>
+        \[ \text{Q}_N:\ v_O \ge 3 - 1 = 2\ \text{V} \qquad\qquad \text{Q}_P:\ 7 - v_O \ge 4 - 1 = 3 \;\Rightarrow\; v_O \le 4\ \text{V} \]
+        <p>Então o trecho vertical vai de \(v_O = 4\ \text{V}\) até \(2\ \text{V}\). Acima de 4 V, Q<sub>P</sub> entra em triodo; abaixo de 2 V, Q<sub>N</sub> entra em triodo.</p>
+        <figure class="fig-m"><div data-fig="vtc-p1"></div><figcaption>Curva de transferência do inversor da prova.</figcaption></figure></li>
+      <li><h4>Experimente</h4>
+        <div class="lab" data-lab="inv" data-kn="9e-3" data-kp="4e-3" data-vdd="7" data-vt="1" data-u="mA" data-v0="2" data-note="Abaixo de 1 V o Q<sub>N</sub> fica cinza (cortado); acima de 6 V é o Q<sub>P</sub>. Perto de 3 V a saída despenca."></div></li>
+    </ol>
+    <div class="resp"><span class="rt">Resposta (a)</span><p>\(v_I(\text{transição}) = 3\ \text{V}\)</p></div>
+
+    <div class="item-h">(b) Corrente máxima <span class="pts">0,8</span></div>
+    <ol class="passos">
+      <li><h4>Onde a corrente é máxima</h4>
+        <p>Quem limita a corrente é o transistor saturado. Para \(v_I \lt 3\), Q<sub>N</sub> está saturado e \(i_D\) cresce com \((v_I - 1)^2\). Para \(v_I \gt 3\), Q<sub>P</sub> está saturado e \(i_D\) cai com \((6 - v_I)^2\). O máximo é no encontro dos dois, \(v_I = 3\ \text{V}\):</p>
+        \[ i_{D\text{máx}} = \tfrac12\cdot 3\text{m}\cdot 3\,(3-1)^2 = 4{,}5\text{m}\cdot 4 = 18\ \text{mA} \]
+        \[ \text{conferência por Q}_P:\ \tfrac12\cdot 2\text{m}\cdot 2\,(6-3)^2 = 2\text{m}\cdot 9 = 18\ \text{mA ✓} \]
+        <div class="val">\(i_{D\text{máx}} = \) <b>18 mA</b></div></li>
+      <li><h4>Onde a corrente é zero</h4>
+        <div class="figs dois">
+          <figure><div data-fig="inv-prova" data-st='{"qn":"off","qp":"hot","cur":false,"chips":[[2,196,"v_I ≤ 1 V"],[180,94,"v_O = 7 V"]]}'></div><figcaption>\(v_I \le 1\ \text{V}\): Q<sub>N</sub> cortado.</figcaption></figure>
+          <figure><div data-fig="inv-prova" data-st='{"qp":"off","qn":"hot","cur":false,"chips":[[2,196,"v_I ≥ 6 V"],[180,94,"v_O = 0"]]}'></div><figcaption>\(v_I \ge 6\ \text{V}\): Q<sub>P</sub> cortado.</figcaption></figure>
+        </div>
+        <p>Com um dos dois cortado não há caminho de \(V_{DD}\) ao terra, e \(i_D = 0\). Q<sub>N</sub> corta quando \(v_I \le V_{tn} = 1\ \text{V}\). Q<sub>P</sub> corta quando \(v_{SG} = 7 - v_I \le 1\), ou seja, \(v_I \ge 6\ \text{V}\).</p></li>
+      <li><h4>Trechos e esboço</h4>
+        \[ i_D = \begin{cases} 0, & v_I \le 1 \\ 4{,}5\text{m}\,(v_I - 1)^2, & 1 \le v_I \le 3 \quad (\text{Q}_N\text{ saturado}) \\ 2\text{m}\,(6 - v_I)^2, & 3 \le v_I \le 6 \quad (\text{Q}_P\text{ saturado}) \\ 0, & v_I \ge 6 \end{cases} \]
+        <p>Pontos notáveis: \(V_{tn} = 1\ \text{V}\), o pico de 18 mA em 3 V e \(V_{DD} - |V_{tp}| = 6\ \text{V}\).</p>
+        <figure class="fig-m"><div data-fig="id-p1"></div><figcaption>\(i_D \times v_I\): parábolas exatas e o esboço em triângulo aceito na correção.</figcaption></figure></li>
+    </ol>
+    <div class="resp"><span class="rt">Resposta (b)</span><p>\(I_{D\text{máx}} = 18\ \text{mA}\)</p></div>
+
+    <div class="prova-nota"><span class="rt">Na prova fotografada <span class="nota">1,5 / 1,5</span></span>
+      <ul>
+        <li class="ok">Questão inteira certa: igualou as saturações, descartou a raiz −9 V e esboçou o triângulo com os pontos 1, 3 e 6 V.</li>
+        <li>O esboço em retas foi aceito. O que importa são os três pontos notáveis e o valor do pico.</li>
+      </ul></div>
+  </details>
+</article>
+
+<!-- ============ P2 ============ -->
+<article class="card pv" id="p2">
+  <div class="card-top"><span class="num">Prova P3 · 2025</span><span>lógica dinâmica · atraso</span></div>
+  <div class="enun-prova">
+  <p><strong>Questão 02 (2,5 pontos)</strong> — Para a porta lógica dinâmica mostrada na figura a seguir, determine o tempo de atraso máximo da mesma considerando as razões W/L fornecidas para os transistores Q<sub>P</sub>, Q<sub>A</sub>, Q<sub>B</sub> e Q<sub>C</sub> e Q<sub>e</sub> quando a porta é habilitada para \(\phi = V_{DD}\).</p>
+  <div class="enun-grid">
+    <figure><div data-fig="dyn-p2"></div></figure>
+    <div class="dados-box"><span class="rt">Dados</span>
+      \(V_{DD} = 6\ \text{V}\)<br>\(k_p' = 100\ \text{nA/V}^2\)<br>\(k_n' = 200\ \text{nA/V}^2\)<br>\(V_{tp} = -1\ \text{V}\)<br>\(V_{tno} = 1\ \text{V}\) (Q<sub>e</sub>)<br>\(V_{tn} = 2\ \text{V}\) (Q<sub>A</sub>, Q<sub>B</sub>, Q<sub>C</sub> c/ efeito de corpo)<br>\(\lambda = 0\)<br>\((W/L)_{QP} = 6\)<br>\((W/L)_{QA} = 6\)<br>\((W/L)_{QB} = 12\)<br>\((W/L)_{QC} = 12\)<br>\(C_L = 465\ \text{fF}\)
+    </div>
+  </div>
+  <div class="formulario"><span class="rt">Formulário</span>
+    \[ i_D = k'\,\frac{W}{L}\left[(v_{GS} - V_t)\,v_{DS} - \frac{v_{DS}^2}{2}\right] \qquad \text{para } |v_{DS}| \lt |v_{GS} - V_t| \]
+    \[ i_D = k'\,\frac{W}{L}\,\frac{(v_{GS} - V_t)^2}{2}\,(1 + \lambda v_{DS}) \qquad \text{para } |v_{DS}| \ge |v_{GS} - V_t| \]
+    \[ i_{DN\text{médio}} \times \Delta t = (V_{DD}/2) \times C_L \qquad \text{(equação de carga e descarga do capacitor)} \]</div>
+  <ol class="itens" type="a">
+    <li>Calcule o valor de \(i_{DN\text{medio}} = (i_{DN}(0) + i_{DN}(t_P))/2\) na condição de maior tempo de atraso e determine o seu valor numérico. <span class="pts">(1,5)</span></li>
+    <li>Determine o ganho geométrico W/L do transistor Q<sub>e</sub> sabendo-se que \(V_e = 0{,}2\ \text{V}\). <span class="pts">(1,0)</span></li>
+  </ol>
+  </div>
+  <details class="res"><summary>Resolução passo a passo</summary>
+    <div class="item-h">(a) \(i_{DN\text{médio}}\) e atraso <span class="pts">1,5</span></div>
+    <ol class="passos">
+      <li><h4>Reconhecer as peças do circuito</h4>
+        <figure class="fig-m"><div data-fig="dyn-p2"></div></figure>
+        <p>Entre \(V_{DD}\) e o terra há três blocos empilhados:</p>
+        <ul>
+          <li><b>Q<sub>P</sub></b>, em cima, comandado pelo relógio φ. Ele só serve para carregar a saída.</li>
+          <li><b>A rede pull-down (PDN)</b>, no meio: Q<sub>A</sub> em paralelo com o par Q<sub>B</sub>–Q<sub>C</sub> em série. É a lógica da porta.</li>
+          <li><b>Q<sub>e</sub></b>, embaixo, também comandado por φ. Ele liga a PDN ao terra.</li>
+        </ul>
+        <p>Vamos usar três nós: <b>Y</b> (a saída, onde está \(C_L\)), o <b>nó entre a PDN e Q<sub>e</sub></b> e o <b>terra</b>. A figura chama o nó do meio de \(V_r\) e o item (b) chama de \(V_e\): é o mesmo ponto, o único que existe entre a PDN e Q<sub>e</sub>. O valor \(V_e = 0{,}2\ \text{V}\) não está na caixa de dados, aparece só no item (b). Vamos usá-lo nos dois itens.</p></li>
+      <li><h4>O que muda quando φ = V<sub>DD</sub></h4>
+        <p>A porta dinâmica trabalha em duas fases. Na <b>pré-carga</b> (φ = 0), Q<sub>P</sub> liga, Q<sub>e</sub> desliga e \(C_L\) carrega até 6 V. A questão pede a <b>avaliação</b> (φ = 6 V):</p>
+        <figure class="fig-m"><div data-fig="dyn-p2" data-st='{"qp":"off","qe":"hot","chips":[[210,66,"desligado","off"],[205,300,"ligado","hot"],[200,88,"Y começa em 6 V"]]}'></div></figure>
+        <div class="cmp" data-m="on" data-h="Q<sub>P</sub>: porta em 6 V, fonte em 6 V" data-l1="|v<sub>SG</sub>| = 6 − 6" data-v1="0" data-l2="|V<sub>tp</sub>|" data-v2="1" data-max="6"></div>
+        <div class="cmp" data-m="on" data-h="Q<sub>e</sub>: porta em 6 V, fonte no terra" data-l1="v<sub>GS</sub> = 6 − 0" data-v1="6" data-l2="V<sub>tno</sub>" data-v2="1" data-max="6"></div>
+        <p>\(C_L\) começa em 6 V. Se a PDN conduzir, ele descarrega passando pela PDN e por Q<sub>e</sub> até o terra. O <b>atraso</b> é o tempo que Y leva para cair de 6 V até a metade, 3 V. Só entram \(k_n'\) e os nMOS: \(k_p'\) e Q<sub>P</sub> ficam de fora da conta.</p></li>
+      <li><h4>Achar o pior caso (descarga mais lenta)</h4>
+        <p>Atraso maior significa corrente menor, ou seja, o caminho mais «estreito». A PDN tem dois caminhos possíveis.</p>
+        <div class="figs dois">
+          <figure><div data-fig="dyn-p2" data-st='{"qp":"off","a":"hot","bc":"off","y":"hot","ve":"hot","qe":"hot","chips":[[8,214,"A = 1","hot"],[244,246,"B·C = 0","off"]]}'></div><figcaption>Caminho 1: só Q<sub>A</sub> conduz.</figcaption></figure>
+          <figure><div data-fig="dyn-p2" data-st='{"qp":"off","a":"off","bc":"hot","y":"hot","ve":"hot","qe":"hot","chips":[[8,214,"A = 0","off"],[244,246,"B = C = 1","hot"]]}'></div><figcaption>Caminho 2: só Q<sub>B</sub> e Q<sub>C</sub> conduzem.</figcaption></figure>
+        </div>
+        <h5>Caminho 1: Q<sub>A</sub> sozinho</h5>
+        <p>W/L = 6 direto.</p>
+        <h5>Caminho 2: Q<sub>B</sub> e Q<sub>C</sub> em série</h5>
+        <p>W/L = 12 quer dizer W = 12L. A corrente atravessa os dois canais, um depois do outro, então o comprimento total é L + L = 2L, com a mesma largura W = 12L:</p>
+        \[ \left(\frac{W}{L}\right)_{eq} = \frac{12L}{L+L} = \frac{12L}{2L} = 6 \]
+        <h5>Comparação</h5>
+        <p>Os dois caminhos valem W/L = 6. Se os dois conduzissem juntos (A = B = C = 1), as larguras se somariam, dando W/L = 12, e a descarga seria mais rápida. Então o <b>pior caso é só um caminho conduzindo</b>, qualquer um dos dois, com W/L = 6.</p></li>
+      <li><h4>Trocar o caminho por um transistor só</h4>
+        <p>Nos dois piores casos, o caminho que conduz começa em Y, termina no nó \(V_e\) e vale W/L = 6. Então dá para redesenhar a parte de baixo como dois transistores empilhados:</p>
+        <figure class="fig-m"><div data-fig="p2-pilha"></div></figure>
+        <p>Em cima, o «transistor equivalente» da PDN. Embaixo, Q<sub>e</sub>. <b>O nó \(V_e\) fica entre os dois.</b> Todo o resto da questão sai deste desenho.</p></li>
+      <li><h4>A regra para achar \(v_{GS}\) e \(v_{DS}\)</h4>
+        <div class="regra"><span class="rt">Regra para qualquer nMOS</span>
+          <p>A corrente desce em direção ao terra, entra pelo dreno e sai pela fonte. Então:</p>
+          <ul>
+            <li><b>dreno</b> = terminal de cima <b>daquele transistor</b></li>
+            <li><b>fonte</b> = terminal de baixo <b>daquele transistor</b></li>
+          </ul>
+          <p>Depois é só subtrair: \(v_{GS} = V_G - V_S\) e \(v_{DS} = V_D - V_S\).</p></div>
+        <p class="foco">«De baixo» é o terminal de baixo do <b>próprio transistor</b>, e não o fundo do circuito. Cada transistor tem o seu terminal de baixo, e cada um encosta num nó diferente.</p>
+        <h5>Transistor equivalente da PDN</h5>
+        <figure class="fig-m"><div data-fig="p2-pilha" data-st='{"f":"eq","tags":true}'></div></figure>
+        <ul>
+          <li><b>Porta (G):</b> a entrada que liga o caminho está em nível 1, ou seja, <b>6 V</b>.</li>
+          <li><b>Dreno (D):</b> o terminal de cima encosta em <b>Y</b>, que começa em 6 V e vai caindo.</li>
+          <li><b>Fonte (S):</b> o terminal de baixo encosta no nó <b>\(V_e = 0{,}2\ \text{V}\)</b>. Ele não encosta no terra porque Q<sub>e</sub> está no meio.</li>
+        </ul>
+        \[ v_{GS} = V_G - V_S = 6 - 0{,}2 = 5{,}8\ \text{V} \qquad v_{DS} = V_D - V_S = v_Y - 0{,}2 \]
+        <h5>Transistor Q<sub>e</sub></h5>
+        <figure class="fig-m"><div data-fig="p2-pilha" data-st='{"f":"qe","tags":true}'></div></figure>
+        <ul>
+          <li><b>Porta (G):</b> ligada em φ = <b>6 V</b>.</li>
+          <li><b>Dreno (D):</b> o terminal de cima encosta no nó <b>\(V_e = 0{,}2\ \text{V}\)</b>. É o mesmo nó que era a fonte do transistor de cima.</li>
+          <li><b>Fonte (S):</b> o terminal de baixo encosta no <b>terra, 0 V</b>.</li>
+        </ul>
+        \[ v_{GS} = 6 - 0 = 6\ \text{V} \qquad v_{DS} = 0{,}2 - 0 = 0{,}2\ \text{V} \]
+        <h5>Resumo dos terminais</h5>
+        <div class="tbl-wrap"><table class="t">
+          <tr><th>Transistor</th><th>V<sub>G</sub></th><th>V<sub>D</sub></th><th>V<sub>S</sub></th><th>v<sub>GS</sub></th><th>v<sub>DS</sub></th></tr>
+          <tr><td>PDN equivalente</td><td>6 V</td><td>\(v_Y\) (6 → 3 V)</td><td>0,2 V</td><td>5,8 V</td><td>\(v_Y - 0{,}2\)</td></tr>
+          <tr><td>Q<sub>e</sub></td><td>6 V</td><td>0,2 V</td><td>0 V</td><td>6 V</td><td>0,2 V</td></tr>
+        </table></div>
+        <p class="extra">Na Questão 01 (inversor), o nMOS tinha a fonte em 0 V porque o terminal de baixo dele encostava direto no terra. Aqui só Q<sub>e</sub> está nessa situação.</p></li>
+      <li><h4>Por que o limiar é 2 V em cima e 1 V embaixo</h4>
+        <figure class="fig-m"><div data-fig="p2-pilha" data-st='{"body":true,"bodyHot":true,"tags":true,"eqSub":"S em 0,2 V · V_{SB} > 0","qeSub":"S em 0 V · V_{SB} = 0"}'></div></figure>
+        <p>Todo nMOS tem um quarto terminal, o <b>corpo</b> (substrato). Num circuito integrado, o corpo de todos os nMOS fica no terra. O limiar depende da tensão entre a fonte e o corpo, \(V_{SB}\):</p>
+        <ul>
+          <li><b>Q<sub>e</sub>:</b> fonte em 0 V e corpo em 0 V, então \(V_{SB} = 0\). Não há efeito de corpo e o limiar é o nominal, <b>\(V_{tno} = 1\ \text{V}\)</b>.</li>
+          <li><b>PDN:</b> fonte em 0,2 V ou mais e corpo em 0 V, então \(V_{SB} \gt 0\). Isso aumenta o limiar. A prova já entrega o valor corrigido: <b>\(V_{tn} = 2\ \text{V}\)</b>.</li>
+        </ul>
+        <p>Não é preciso calcular o efeito de corpo. Só é preciso saber qual valor usar em cada transistor.</p></li>
+      <li><h4>Corrente média e atraso</h4>
+        <p>O item pede \(i_{DN\text{médio}} = \dfrac{i_{DN}(0) + i_{DN}(t_P)}{2}\): a corrente da PDN no início (\(v_Y = 6\ \text{V}\)) e no fim do atraso (\(v_Y = 3\ \text{V}\)). Em cada instante, primeiro descobrimos a região comparando \(v_{DS}\) com \(v_{GS} - V_t\), como no formulário. O overdrive é o mesmo nos dois: \(5{,}8 - 2 = 3{,}8\ \text{V}\).</p>
+        <h5>Em t = 0, com \(v_Y = 6\ \text{V}\)</h5>
+        <div class="cmp" data-l1="v<sub>DS</sub> = 6 − 0,2" data-v1="5.8" data-l2="v<sub>GS</sub> − V<sub>tn</sub>" data-v2="3.8" data-max="6"></div>
+        \[ i_{DN}(0) = k_n'\left(\frac{W}{L}\right)_{eq}\frac{(v_{GS}-V_{tn})^2}{2} = 200\text{n}\cdot 6\cdot\frac{3{,}8^2}{2} = 1{,}2\mu\cdot 7{,}22 = 8{,}664\ \mu\text{A} \]
+        <h5>Em t = t<sub>P</sub>, com \(v_Y = 3\ \text{V}\)</h5>
+        <div class="cmp" data-l1="v<sub>DS</sub> = 3 − 0,2" data-v1="2.8" data-l2="v<sub>GS</sub> − V<sub>tn</sub>" data-v2="3.8" data-max="6"></div>
+        \[ i_{DN}(t_P) = 1{,}2\mu\left[3{,}8\cdot 2{,}8 - \frac{2{,}8^2}{2}\right] = 1{,}2\mu\,[10{,}64 - 3{,}92] = 1{,}2\mu\cdot 6{,}72 = 8{,}064\ \mu\text{A} \]
+        <h5>Média e atraso</h5>
+        \[ i_{DN\text{médio}} = \frac{8{,}664 + 8{,}064}{2} = 8{,}364\ \mu\text{A} \]
+        <div class="val">\(i_{DN\text{médio}} \approx \) <b>8,36 µA</b></div>
+        <p>Pela equação de carga e descarga do formulário, Y cai \(V_{DD}/2 = 3\ \text{V}\):</p>
+        \[ t_P = \frac{(V_{DD}/2)\,C_L}{i_{DN\text{médio}}} = \frac{3\cdot 465\ \text{fF}}{8{,}364\ \mu\text{A}} = \frac{1{,}395\ \text{pC}}{8{,}364\ \mu\text{A}} \approx 167\ \text{ns} \]
+        <div class="val">\(t_{P\,\text{máx}} \approx \) <b>167 ns</b></div>
+        <div class="lab" data-lab="p2"></div></li>
+    </ol>
+    <div class="resp"><span class="rt">Resposta (a)</span><p>\(i_{DN\text{médio}} \approx 8{,}36\ \mu\text{A}\) e \(t_{\text{atraso}} \approx 167\ \text{ns}\).</p></div>
+    <div class="aviso"><span class="rt">Outra leitura possível</span>
+      <p>Se o item (a) for feito sem o \(V_e\) do item (b), com a fonte da PDN em 0 V: \(v_{GS} - V_t = 4\ \text{V}\), \(i_{DN}(0) = 9{,}6\ \mu\text{A}\) (saturação), \(i_{DN}(t_P) = 9{,}0\ \mu\text{A}\) (triodo, \(v_{DS} = 3\)), média 9,3 µA e \(t_P = 150\ \text{ns}\). Com esse valor, o item (b) dá \((W/L)_e \approx 47\). O método é o mesmo; escreva na prova qual tensão de fonte você usou.</p></div>
+
+    <div class="item-h">(b) W/L de Q<sub>e</sub> para \(V_e = 0{,}2\ \text{V}\) <span class="pts">1,0</span></div>
+    <ol class="passos">
+      <li><h4>Tensões em Q<sub>e</sub> (do passo 5)</h4>
+        <figure class="fig-m"><div data-fig="p2-pilha" data-st='{"f":"qe","tags":true,"qeSub":"triodo · W/L = ?"}'></div></figure>
+        <p>\(v_{GS} = 6\ \text{V}\), \(v_{DS} = 0{,}2\ \text{V}\) e \(V_{tno} = 1\ \text{V}\), então o overdrive é \(6 - 1 = 5\ \text{V}\).</p>
+        <div class="cmp" data-l1="v<sub>DS</sub>" data-v1="0.2" data-l2="v<sub>GS</sub> − V<sub>tno</sub>" data-v2="5" data-max="6"></div></li>
+      <li><h4>Mesma corrente</h4>
+        <p>Q<sub>e</sub> está em série com a PDN: toda a corrente que sai de \(C_L\) passa pela PDN e depois por Q<sub>e</sub>. Então a corrente em Q<sub>e</sub> é a mesma \(i_{DN\text{médio}} = 8{,}364\ \mu\text{A}\) do item (a).</p></li>
+      <li><h4>Isolar W/L</h4>
+        \[ 8{,}364\ \mu\text{A} = 200\text{n}\left(\frac{W}{L}\right)_e\left[(6-1)\cdot 0{,}2 - \frac{0{,}2^2}{2}\right] = 200\text{n}\left(\frac{W}{L}\right)_e\cdot 0{,}98 = 196\text{n}\left(\frac{W}{L}\right)_e \]
+        \[ \left(\frac{W}{L}\right)_e = \frac{8{,}364\ \mu}{196\ \text{n}} \approx 42{,}7 \]
+        <div class="val">\((W/L)_e \approx \) <b>42,7</b></div>
+        <p class="extra">Se o critério for garantir \(V_e \le 0{,}2\ \text{V}\) durante a descarga inteira, use a corrente de pico \(i_{DN}(0) = 8{,}664\ \mu\text{A}\): \((W/L)_e = 8{,}664/0{,}196 \approx 44{,}2\). Pela forma como o item (a) monta a corrente média, a intenção mais provável é a média.</p></li>
+    </ol>
+    <div class="resp"><span class="rt">Resposta (b)</span><p>\((W/L)_{Qe} \approx 42{,}7\). Q<sub>e</sub> precisa ser muito largo para quase «sumir» do caminho de descarga.</p></div>
+
+    <div class="prova-nota"><span class="rt">Na prova fotografada <span class="nota">0,7 / 2,5</span></span>
+      <ul>
+        <li class="err">Calculou \(i_{DN}(0)\) com \(k_p'\) e com a tensão do pMOS: \(\tfrac12\cdot 100\text{n}\cdot 6\,(-6+1)^2 = 7{,}5\ \mu\text{A}\). Essa é a corrente de Q<sub>P</sub>, que está cortado durante a avaliação (passo 2).</li>
+        <li class="err">\(i_{DN}(t_P)\) foi feito com \(v_{GS} - V_t = -7\) e fórmula de saturação. Deveria ser triodo, com \(v_{GS} - V_t = 3{,}8\ \text{V}\) e \(v_{DS} = 2{,}8\ \text{V}\) (passo 7).</li>
+        <li class="ok">A estrutura (média das correntes, regra de três com \((V_{DD}/2)C_L\)) estava certa. Foi isso que rendeu os 0,7.</li>
+        <li class="err">O item (b) ficou em branco. A tentativa riscada usava \(V_o = V_P = V_{DD}/2\), que não tem relação com Q<sub>e</sub>.</li>
+      </ul></div>
+  </details>
+</article>
+
+<!-- ============ P3 ============ -->
+<article class="card pv" id="p3">
+  <div class="card-top"><span class="num">Prova P3 · 2025</span><span>SRAM · ciclo de leitura</span></div>
+  <div class="enun-prova">
+  <p><strong>Questão 03 (2,0 pontos)</strong> — Para a célula de memória SRAM na figura a seguir, as linhas \(B\) e \(\overline{B}\) são energizadas com \(V_{DD}/2\) durante o ciclo de leitura e os transistores Q<sub>5</sub> e Q<sub>6</sub> são habilitados através da aplicação de uma tensão \(V_{DD}\) na <em>Word line</em> (W) quando passamos a ter \(v_Q = 3{,}8\ \text{V}\) e \(v_{\overline{Q}} = 1{,}0\ \text{V}\).</p>
+  <div class="enun-grid largo">
+    <figure><div data-fig="sram-i"></div><figcaption>Redesenhada com as tensões e os sentidos de \(I_5\) e \(I_6\) (em cobre). As figuras (a) e (b) da prova mostram os mesmos caminhos: \(I_5 = I_1\) atravessa Q<sub>5</sub> e desce por Q<sub>1</sub>; \(I_4 = I_6\) desce por Q<sub>4</sub> e atravessa Q<sub>6</sub>.</figcaption></figure>
+    <div class="dados-box"><span class="rt">Dados</span>
+      \(V_{DD} = 4{,}8\ \text{V}\)<br>\(k_p' = 1{,}0\ \mu\text{A/V}^2\)<br>\(k_n' = 2{,}0\ \mu\text{A/V}^2\)<br>\(|V_{tp}| = |V_{tn}| = 0{,}8\ \text{V}\)<br>\(\lambda = 0\)<br>\((W/L)_{Q4} = 6\)<br>\((W/L)_{Q1} = 3\)<br>\(C_B = C_{\overline{B}} = 1\ \text{pF}\)
+    </div>
+  </div>
+  <div class="formulario"><span class="rt">Formulário</span>
+    \[ i_D = k'\,\frac{W}{L}\left[(v_{GS} - V_t)\,v_{DS} - \frac{v_{DS}^2}{2}\right] \qquad \text{para } |v_{DS}| \lt |v_{GS} - V_t| \]
+    \[ i_D = k'\,\frac{W}{L}\,\frac{(v_{GS} - V_t)^2}{2}\,(1 + \lambda v_{DS}) \qquad \text{para } |v_{DS}| \ge |v_{GS} - V_t| \]
+    \[ i_D \times \Delta t = \Delta V \times C \qquad \text{(equação de carga e descarga do capacitor)} \]</div>
+  <ol class="itens" type="a">
+    <li>Determine as correntes \(I_1\) e \(I_4\) através dos transistores Q<sub>1</sub> e Q<sub>4</sub>, respectivamente. <span class="pts">(0,7)</span></li>
+    <li>Supondo que as correntes \(I_5 = I_1\) e \(I_4 = I_6\) permaneçam aproximadamente constantes, determine os valores dos ganhos geométricos W/L dos transistores Q<sub>5</sub> e Q<sub>6</sub>, respectivamente. Sabe-se que o efeito de corpo nesses transistores provoca elevação da tensão de limiar para \(V_{tn} = 1{,}5\ \text{V}\) (Q<sub>5</sub> e Q<sub>6</sub>). <span class="pts">(0,6)</span></li>
+    <li>Obtenha o intervalo de tempo \(\Delta t\) necessário para que a diferença de potencial \(\Delta V\) entre as linhas \(B\) e \(\overline{B}\) seja de 0,2 V a fim de ativar o amplificador sensor de leitura. Suponha que as correntes \(I_5 = I_1\) e \(I_4 = I_6\) permaneçam aproximadamente constantes. <span class="pts">(0,7)</span></li>
+  </ol>
+  </div>
+  <details class="res"><summary>Resolução passo a passo</summary>
+    <div class="item-h">(a) \(I_1\) e \(I_4\) <span class="pts">0,7</span></div>
+    <ol class="passos">
+      <li><h4>A situação no ciclo de leitura</h4>
+        <figure class="fig-l"><div data-fig="sram-i" data-st='{"p5":"hot","p6":"hot"}'></div><figcaption>Os dois caminhos de corrente da leitura, em cobre.</figcaption></figure>
+        <p>A word line está em \(V_{DD} = 4{,}8\ \text{V}\), então Q<sub>5</sub> e Q<sub>6</sub> conduzem. As linhas de bit começam em \(V_{DD}/2 = 2{,}4\ \text{V}\). A célula guarda \(Q = 3{,}8\ \text{V}\) e \(\bar Q = 1{,}0\ \text{V}\). Existem dois caminhos:</p>
+        <ul>
+          <li><b>Lado esquerdo:</b> \(C_{\bar B}\) (2,4 V) → Q<sub>5</sub> → nó \(\bar Q\) (1,0 V) → Q<sub>1</sub> → terra. É a corrente \(I_5 = I_1\).</li>
+          <li><b>Lado direito:</b> \(V_{DD}\) → Q<sub>4</sub> → nó \(Q\) (3,8 V) → Q<sub>6</sub> → \(C_B\) (2,4 V). É a corrente \(I_4 = I_6\).</li>
+        </ul></li>
+      <li><h4>A regra para achar dreno e fonte</h4>
+        <div class="regra"><span class="rt">Regra</span>
+          <ul>
+            <li><b>nMOS:</b> a corrente vai do terminal de maior tensão para o de menor. O de maior tensão é o <b>dreno</b>, o de menor é a <b>fonte</b>.</li>
+            <li><b>pMOS:</b> a <b>fonte</b> é o terminal de maior tensão. Use os módulos \(v_{SG}\) e \(v_{SD}\).</li>
+          </ul>
+          <p>Isso importa aqui porque Q<sub>5</sub> e Q<sub>6</sub> estão deitados: não existe «de cima» e «de baixo», só a tensão de cada lado.</p></div></li>
+      <li><h4>Q<sub>1</sub>, o nMOS do inversor esquerdo</h4>
+        <figure class="fig-l"><div data-fig="sram-i" data-st='{"dim":true,"q1":"hot","cur":false,"tags":[[182,174,"D","end"],[182,234,"S","end"],[232,214,"G","start"]]}'></div></figure>
+        <ul>
+          <li><b>Porta (G):</b> ligada ao nó \(Q\), em 3,8 V.</li>
+          <li><b>Dreno (D):</b> o nó \(\bar Q\), em 1,0 V.</li>
+          <li><b>Fonte (S):</b> o terra, 0 V.</li>
+        </ul>
+        <p>\(v_{GS} = 3{,}8\ \text{V}\), \(v_{DS} = 1{,}0\ \text{V}\) e overdrive \(3{,}8 - 0{,}8 = 3{,}0\ \text{V}\):</p>
+        <div class="cmp" data-l1="v<sub>DS</sub>" data-v1="1.0" data-l2="v<sub>GS</sub> − V<sub>tn</sub>" data-v2="3.0" data-max="4.8"></div>
+        \[ I_1 = k_n'\left(\tfrac{W}{L}\right)_1\left[(v_{GS}-V_t)\,v_{DS} - \tfrac{v_{DS}^2}{2}\right] = 2\mu\cdot 3\left[3{,}0\cdot 1{,}0 - \tfrac{1{,}0^2}{2}\right] = 6\mu\cdot 2{,}5 = 15\ \mu\text{A} \]
+        <div class="val">\(I_1 = \) <b>15 µA</b></div></li>
+      <li><h4>Q<sub>4</sub>, o pMOS do inversor direito</h4>
+        <figure class="fig-l"><div data-fig="sram-i" data-st='{"dim":true,"q4":"hot","cur":false,"tags":[[342,92,"S","end"],[342,148,"D","end"],[312,112,"G","end"]]}'></div></figure>
+        <ul>
+          <li><b>Fonte (S):</b> \(V_{DD} = 4{,}8\ \text{V}\), o terminal de maior tensão.</li>
+          <li><b>Porta (G):</b> ligada ao nó \(\bar Q\), em 1,0 V.</li>
+          <li><b>Dreno (D):</b> o nó \(Q\), em 3,8 V.</li>
+        </ul>
+        <p>\(v_{SG} = 4{,}8 - 1{,}0 = 3{,}8\ \text{V}\), \(v_{SD} = 4{,}8 - 3{,}8 = 1{,}0\ \text{V}\) e overdrive \(3{,}8 - 0{,}8 = 3{,}0\ \text{V}\):</p>
+        <div class="cmp" data-l1="|v<sub>SD</sub>|" data-v1="1.0" data-l2="|v<sub>SG</sub>| − |V<sub>tp</sub>|" data-v2="3.0" data-max="4.8"></div>
+        \[ I_4 = 1\mu\cdot 6\left[3{,}0\cdot 1{,}0 - \tfrac{1{,}0^2}{2}\right] = 6\mu\cdot 2{,}5 = 15\ \mu\text{A} \]
+        <div class="val">\(I_4 = \) <b>15 µA</b></div></li>
+    </ol>
+    <div class="resp"><span class="rt">Resposta (a)</span><p>\(I_1 = I_4 = 15\ \mu\text{A}\)</p></div>
+
+    <div class="item-h">(b) \((W/L)_5\) e \((W/L)_6\) <span class="pts">0,6</span></div>
+    <ol class="passos">
+      <li><h4>Q<sub>5</sub>: entre \(\bar B\) (2,4 V) e \(\bar Q\) (1,0 V)</h4>
+        <figure class="fig-l"><div data-fig="sram-i" data-st='{"dim":true,"q5":"hot","tags":[[82,170,"D"],[138,144,"S"],[116,112,"G","start"]]}'></div></figure>
+        <ul>
+          <li><b>Dreno (D):</b> o lado da linha \(\bar B\), em 2,4 V (maior tensão).</li>
+          <li><b>Fonte (S):</b> o lado do nó \(\bar Q\), em 1,0 V.</li>
+          <li><b>Porta (G):</b> a word line, em 4,8 V.</li>
+        </ul>
+        <p>\(v_{GS} = 4{,}8 - 1{,}0 = 3{,}8\ \text{V}\), \(v_{DS} = 2{,}4 - 1{,}0 = 1{,}4\ \text{V}\). O limiar com efeito de corpo é 1,5 V, então o overdrive é \(3{,}8 - 1{,}5 = 2{,}3\ \text{V}\):</p>
+        <div class="cmp" data-l1="v<sub>DS</sub>" data-v1="1.4" data-l2="v<sub>GS</sub> − V<sub>tn</sub>" data-v2="2.3" data-max="4.8"></div>
+        <p>A corrente é \(I_5 = I_1 = 15\ \mu\text{A}\):</p>
+        \[ 15\mu = 2\mu\left(\tfrac{W}{L}\right)_5\left[2{,}3\cdot 1{,}4 - \tfrac{1{,}4^2}{2}\right] = 2\mu\left(\tfrac{W}{L}\right)_5\cdot 2{,}24 \;\Rightarrow\; \left(\tfrac{W}{L}\right)_5 = \frac{15}{4{,}48} \approx 3{,}35 \]
+        <div class="val">\((W/L)_5 \approx \) <b>3,35</b></div></li>
+      <li><h4>Q<sub>6</sub>: entre \(Q\) (3,8 V) e \(B\) (2,4 V)</h4>
+        <figure class="fig-l"><div data-fig="sram-i" data-st='{"dim":true,"q6":"hot","tags":[[402,160,"D"],[458,186,"S"],[436,124,"G","start"]]}'></div></figure>
+        <ul>
+          <li><b>Dreno (D):</b> o lado do nó \(Q\), em 3,8 V (maior tensão).</li>
+          <li><b>Fonte (S):</b> o lado da linha \(B\), em 2,4 V.</li>
+          <li><b>Porta (G):</b> a word line, em 4,8 V.</li>
+        </ul>
+        <p>\(v_{GS} = 4{,}8 - 2{,}4 = 2{,}4\ \text{V}\), \(v_{DS} = 3{,}8 - 2{,}4 = 1{,}4\ \text{V}\) e overdrive \(2{,}4 - 1{,}5 = 0{,}9\ \text{V}\):</p>
+        <div class="cmp" data-l1="v<sub>DS</sub>" data-v1="1.4" data-l2="v<sub>GS</sub> − V<sub>tn</sub>" data-v2="0.9" data-max="4.8"></div>
+        <p>A corrente é \(I_6 = I_4 = 15\ \mu\text{A}\):</p>
+        \[ 15\mu = \tfrac12\cdot 2\mu\left(\tfrac{W}{L}\right)_6 (0{,}9)^2 = 0{,}81\mu\left(\tfrac{W}{L}\right)_6 \;\Rightarrow\; \left(\tfrac{W}{L}\right)_6 = \frac{15}{0{,}81} \approx 18{,}5 \]
+        <div class="val">\((W/L)_6 \approx \) <b>18,5</b></div>
+        <p class="extra">Repare que a fonte de Q<sub>6</sub> está em 2,4 V, e não no terra. Por isso \(v_{GS}\) é só 2,4 V e o transistor precisa ser bem mais largo que Q<sub>5</sub> para levar a mesma corrente.</p></li>
+    </ol>
+    <div class="resp"><span class="rt">Resposta (b)</span><p>\((W/L)_5 \approx 3{,}35\) e \((W/L)_6 \approx 18{,}5\).</p></div>
+
+    <div class="item-h">(c) Tempo para \(\Delta V = 0{,}2\ \text{V}\) <span class="pts">0,7</span></div>
+    <ol class="passos">
+      <li><h4>As duas linhas se mexem ao mesmo tempo</h4>
+        <figure class="fig-l"><div data-fig="sram-i" data-st='{"dim":true,"p5":"hot","p6":"hot","chips":[[36,206,"~B desce","hot"],[438,206,"B sobe","hot"]]}'></div></figure>
+        <p>\(I_6\) entra em \(C_B\), então \(B\) <b>sobe</b>. \(I_5\) sai de \(C_{\bar B}\), então \(\bar B\) <b>desce</b>. A diferença cresce pelos dois lados:</p>
+        \[ \Delta V = \Delta v_B + |\Delta v_{\bar B}| = \frac{I_6\,\Delta t}{C_B} + \frac{I_5\,\Delta t}{C_{\bar B}} \]</li>
+      <li><h4>Isolar \(\Delta t\)</h4>
+        \[ 0{,}2 = \frac{15\mu\,\Delta t}{1\text{p}} + \frac{15\mu\,\Delta t}{1\text{p}} = 3\times 10^{7}\,\Delta t \;\Rightarrow\; \Delta t = \frac{0{,}2}{3\times 10^7} \approx 6{,}67\ \text{ns} \]
+        <p>Em outras palavras, cada linha só precisa andar 0,1 V.</p>
+        <div class="val">\(\Delta t \approx \) <b>6,67 ns</b></div>
+        <div class="lab" data-lab="p3"></div></li>
+    </ol>
+    <div class="resp"><span class="rt">Resposta (c)</span><p>\(\Delta t \approx 6{,}7\ \text{ns}\)</p></div>
+
+    <div class="prova-nota"><span class="rt">Na prova fotografada <span class="nota">1,6 / 2,0</span></span>
+      <ul>
+        <li class="ok">(a) e (b) completos. Regiões verificadas e frações certas: 15/4,48 ≈ 3,35 e 15/0,81 ≈ 18,5. Vale terminar a divisão.</li>
+        <li class="err">(c) usou \(i\,\Delta t = \Delta V\,C\) com uma linha só: \(0{,}2\cdot 1\text{p}/15\mu = 13{,}3\ \text{ns}\), o dobro do certo. Faltou perceber que \(B\) sobe e \(\bar B\) desce juntos. Ficou com 0,3 de 0,7.</li>
+      </ul></div>
+  </details>
+</article>
+
+<!-- ============ P4 ============ -->
+<article class="card pv" id="p4">
+  <div class="card-top"><span class="num">Prova P3 · 2025</span><span>DRAM · efeito de corpo · partilha de carga</span></div>
+  <div class="enun-prova">
+  <p><strong>Questão 04 (2,0 pontos)</strong> — Para a célula de memória DRAM na figura a seguir, na linha de <em>bit</em> (<em>bit line</em>) é aplicado \(V_{DD}/2\) durante o ciclo de leitura e o transistor Q é habilitado através de uma tensão \(V_{DD}\) na linha de palavra (<em>Word line</em>).</p>
+  <div class="enun-grid">
+    <figure><div data-fig="dram"></div></figure>
+    <div class="dados-box"><span class="rt">Dados</span>
+      \(V_{DD} = 5\ \text{V}\)<br>\(k_n' = 200\ \mu\text{A/V}^2\)<br>\(V_{t0} = 1{,}0\ \text{V}\)<br>\((W/L)_n = 1\)<br>\(\gamma = 0{,}5\ \text{V}^{1/2}\)<br>\(2\phi_F \sim 0{,}6\ \text{V}\)<br>\(C_S = 30\ \text{fF}\)<br>\(C_B = 1\ \text{pF}\)
+    </div>
+  </div>
+  <div class="formulario"><span class="rt">Formulário</span>
+    \[ C_S V_{CS} + C_B\,(V_{DD}/2) = (C_B + C_S)\,(\Delta V + V_{DD}/2) \]
+    \[ V_t = V_{t0} + \gamma\left(\sqrt{V_{SB} + 2\phi_F} - \sqrt{2\phi_F}\right) \]
+    \[ \sqrt{0{,}6} \cong 0{,}75 \qquad\qquad \sqrt{V_{SB} + 0{,}6} \cong 2{,}15 \]
+  </div>
+  <ol class="itens" type="a">
+    <li>Sabendo-se que a célula de memória DRAM tem nível «1» armazenado, determine a queda de tensão \(V_{CS}\) no capacitor \(C_S\).</li>
+    <li>Determine o incremento de potencial \(\Delta V\) na linha de <em>bit</em> no ciclo de leitura.</li>
+  </ol>
+  </div>
+  <details class="res"><summary>Resolução passo a passo</summary>
+    <div class="item-h">(a) Tensão armazenada para o «1»</div>
+    <ol class="passos">
+      <li><h4>Como o «1» é escrito</h4>
+        <figure class="fig-m"><div data-fig="dram" data-st='{"q":"hot","cs":"hot","bl":"hot","lbl":false,"chips":[[288,98,"5 V","hot"],[188,64,"porta 5 V"],[6,128,"V_{CS} sobe"]],"tags":[[150,102,"S"],[210,102,"D"],[170,70,"G","end"]]}'></div></figure>
+        <p>Para gravar 1, a linha de bit vai a \(V_{DD} = 5\ \text{V}\) e a word line também. Q conduz e carrega \(C_S\). Pela regra do nMOS (dreno no lado de maior tensão):</p>
+        <ul>
+          <li><b>Dreno (D):</b> a linha de bit, em 5 V.</li>
+          <li><b>Porta (G):</b> a word line, em 5 V.</li>
+          <li><b>Fonte (S):</b> o nó do capacitor, em \(V_{CS}\), que vai subindo.</li>
+        </ul>
+        <p>A fonte <b>não é o terra</b>: é o capacitor. Então \(v_{GS} = 5 - V_{CS}\) diminui à medida que \(C_S\) carrega.</p></li>
+      <li><h4>Até quando Q conduz</h4>
+        <div class="tbl-wrap"><table class="t">
+          <tr><th>\(V_{CS}\)</th><th>\(v_{GS} = 5 - V_{CS}\)</th><th>comparado com \(V_t \approx 1{,}7\ \text{V}\)</th></tr>
+          <tr><td>0 V</td><td>5 V</td><td class="l">conduz bem</td></tr>
+          <tr><td>2 V</td><td>3 V</td><td class="l">conduz</td></tr>
+          <tr><td>3,3 V</td><td>1,7 V</td><td class="l">chegou ao limiar: corta</td></tr>
+        </table></div>
+        <p>Q funciona como seguidor de fonte: o capacitor carrega até \(v_{GS}\) cair a \(V_t\), e aí o transistor corta. Por isso o «1» guardado nunca chega a \(V_{DD}\):</p>
+        \[ V_{CS} = V_{DD} - V_t \]</li>
+      <li><h4>O limiar com efeito de corpo</h4>
+        <figure class="fig-m"><div data-fig="dram" data-st='{"q":"hot","cs":"hot","body":true,"bodyHot":true,"lbl":false,"chips":[[6,128,"S = V_{CS}"]]}'></div></figure>
+        <div class="regra"><span class="rt">Regra</span><p>O corpo de todos os nMOS fica no terra. Como a fonte de Q é o nó do capacitor, \(V_{SB} = V_{CS} - 0 = V_{CS}\). Quanto mais o capacitor carrega, maior o limiar.</p></div>
+        <p>Primeira estimativa: \(V_{SB} \approx V_{DD} - V_{t0} = 4\ \text{V}\). Isso dá \(\sqrt{4 + 0{,}6} \approx 2{,}15\), exatamente o valor do formulário:</p>
+        \[ V_t = V_{t0} + \gamma\left(\sqrt{V_{SB}+2\phi_F} - \sqrt{2\phi_F}\right) = 1 + 0{,}5\,(2{,}15 - 0{,}75) = 1 + 0{,}7 = 1{,}7\ \text{V} \]</li>
+      <li><h4>Tensão no capacitor</h4>
+        \[ V_{CS} = 5 - 1{,}7 = 3{,}3\ \text{V} \qquad(\text{queda de } 1{,}7\ \text{V em relação a } V_{DD}) \]
+        <div class="val">\(V_{CS} = \) <b>3,3 V</b></div>
+        <p class="extra">Iterando até convergir (usar 3,3 V como novo \(V_{SB}\), recalcular \(V_t\), e assim por diante), chega-se a \(V_{CS} \approx 3{,}39\ \text{V}\), o mesmo valor do Teste 11 de 2024. A prova, com \(\sqrt{V_{SB}+0{,}6} \cong 2{,}15\) dado, espera 3,3 V.</p></li>
+    </ol>
+    <div class="resp"><span class="rt">Resposta (a)</span><p>\(V_t = 1{,}7\ \text{V}\), então o «1» fica \(V_{CS} = 3{,}3\ \text{V}\): uma queda de 1,7 V em relação a \(V_{DD}\).</p></div>
+
+    <div class="item-h">(b) Incremento \(\Delta V\)</div>
+    <ol class="passos">
+      <li><h4>Leitura: os dois capacitores se encontram</h4>
+        <figure class="fig-m"><div data-fig="dram" data-st='{"q":"hot","cs":"hot","bl":"hot","lbl":false,"chips":[[6,128,"3,3 V"],[288,98,"2,5 V"],[188,64,"5 V"]]}'></div></figure>
+        <p>Antes de ligar Q, \(C_S\) está em 3,3 V e a linha de bit (etiqueta 2,5 V) (\(C_B\)) foi pré-carregada em \(V_{DD}/2 = 2{,}5\ \text{V}\). Quando a word line sobe, Q liga os dois em paralelo e as cargas se redistribuem até uma tensão comum, \(V_{DD}/2 + \Delta V\).</p></li>
+      <li><h4>Conservação de carga</h4>
+        <p>A carga total antes é igual à carga total depois (é a equação do formulário):</p>
+        \[ \underbrace{C_S V_{CS} + C_B\tfrac{V_{DD}}{2}}_{\text{antes}} = \underbrace{(C_S + C_B)\left(\tfrac{V_{DD}}{2} + \Delta V\right)}_{\text{depois}} \;\Rightarrow\; \Delta V = \frac{C_S\,(V_{CS} - V_{DD}/2)}{C_S + C_B} \]
+        \[ \Delta V = \frac{30\text{f}\,(3{,}3 - 2{,}5)}{1{,}03\text{p}} = \frac{24\ \text{fC}}{1{,}03\ \text{pF}} \approx 23{,}3\ \text{mV} \]
+        <div class="val">\(\Delta V \approx \) <b>23 mV</b></div></li>
+      <li><h4>Leitura do resultado</h4>
+        <p>São só ~23 mV, porque \(C_B \gg C_S\): a carga pequena de \(C_S\) se espalha num capacitor 33 vezes maior. Por isso a DRAM precisa de amplificador sensor sensível e de célula dummy como referência (questão 5). Para um «0» guardado: \(\Delta V = 30\text{f}\,(0 - 2{,}5)/1{,}03\text{p} \approx -72{,}8\ \text{mV}\).</p></li>
+    </ol>
+    <div class="resp"><span class="rt">Resposta (b)</span><p>\(\Delta V \approx 23\ \text{mV}\)</p></div>
+
+    <div class="prova-nota"><span class="rt">Na prova fotografada <span class="nota">1,3 / 2,0</span></span>
+      <ul>
+        <li class="ok">(a) \(V_t = 1{,}7\ \text{V}\) estava certo.</li>
+        <li class="err">Em seguida usou \(V_{DS} = V_{GS} - V_t\) com sinais trocados e chegou a \(V_S = 7{,}5\ \text{V}\), acima de \(V_{DD}\). Um valor desses deveria disparar o alarme: o capacitor não pode passar da tensão da linha que o carrega. O certo é \(V_{CS} = V_{DD} - V_t = 3{,}3\ \text{V}\) (passo 2). Ficou com 0,5.</li>
+        <li class="ok">(b) A expressão geral estava certa e foi aplicada «se o anterior estiver correto». Com 7,5 V deu 0,14 V. Com 3,3 V daria 23 mV. Ficou com 0,8.</li>
+      </ul></div>
+  </details>
+</article>
+
+<!-- ============ P5 ============ -->
+<article class="card pv" id="p5">
+  <div class="card-top"><span class="num">Prova P3 · 2025</span><span>DRAM · ciclo de leitura</span></div>
+  <div class="enun-prova">
+  <p><strong>Questão 05 (2,0 pontos)</strong> — Para o circuito a seguir,</p>
+  <figure class="fig-l"><div data-fig="dram-arq"></div><figcaption>Redesenhada de forma simplificada: a linha de bit é dividida em duas metades, uma de cada lado do amplificador sensor, cada uma com sua célula dummy (\(C_D\)). φ<sub>P1</sub> equaliza e pré-carrega as metades; φ<sub>P2</sub> pré-carrega as dummies. O quadrado tracejado marca a célula lida.</figcaption></figure>
+  <p>Explique o ciclo de leitura da célula de memória RAM dinâmica. Inicie a explicação esboçando os perfis temporais das fases \(\phi_S\), \(\phi_{P1}\), \(\phi_{P2}\), \(\phi_D\), «\(B_k\) line» e «<em>word line</em>» nos diagramas a seguir para a célula RAM dinâmica dentro do quadrado tracejado indicado na figura acima. Suponha que o bloco do amplificador sensor e os blocos de equalização e pré-carga são ativados quando as fases \(\phi_S\), \(\phi_{P1}\), \(\phi_{P2}\) estão em nível «1» (\(V_{DD}\)), respectivamente.</p>
+  </div>
+  <details class="res"><summary>Resolução passo a passo</summary>
+    <ol class="passos">
+      <li><h4>Ideia: transformar uma célula de um terminal em leitura diferencial</h4>
+        <p>A célula DRAM só altera a sua linha de bit em ±ΔV (dezenas de mV, questão 4). Para ter uma referência, a linha é dividida ao meio. A metade oposta à célula lida recebe uma <b>célula dummy</b> carregada em \(V_{DD}/2\), que produz a tensão «do meio». O amplificador sensor compara as duas metades.</p></li>
+      <li><h4>t₀–t₁: pré-carga e equalização (φ<sub>P1</sub> = φ<sub>P2</sub> = 1)</h4>
+        <figure class="fig-l"><div data-fig="dram-arq" data-st='{"dim":true,"p1":"hot","p2":"hot","bl":"hot","br":"hot","dl":"hot","dr":"hot","chips":[[104,60,"V_{DD}/2","hot"],[456,60,"V_{DD}/2","hot"]]}'></div></figure>
+        <p>φ<sub>P1</sub> liga o bloco de cima, que equaliza as duas metades de B<sub>k</sub> e as pré-carrega em \(V_{DD}/2\). φ<sub>P2</sub> liga o bloco de baixo, que pré-carrega os capacitores \(C_D\) das dummies em \(V_{DD}/2\). As word lines, φ<sub>D</sub> e φ<sub>S</sub> estão em 0.</p></li>
+      <li><h4>t₁: fim da pré-carga</h4>
+        <figure class="fig-l"><div data-fig="dram-arq" data-st='{"dim":true,"p1":"off","p2":"off","chips":[[90,60,"flutua em V_{DD}/2"],[442,60,"flutua em V_{DD}/2"]]}'></div></figure>
+        <p>φ<sub>P1</sub> e φ<sub>P2</sub> descem. As linhas ficam flutuando em \(V_{DD}/2\), guardadas nas suas capacitâncias.</p></li>
+      <li><h4>t₂: acesso (word line e φ<sub>D</sub> sobem juntas)</h4>
+        <figure class="fig-l"><div data-fig="dram-arq" data-st='{"dim":true,"cel":"hot","dr":"hot","bl":"hot","br":"","chips":[[80,60,"V_{DD}/2 + ΔV","hot"],[456,60,"V_{DD}/2"]]}'></div></figure>
+        <p>A word line da célula tracejada, que fica na metade esquerda, sobe para \(V_{DD}\). Ao mesmo tempo φ<sub>D</sub> habilita a dummy da <b>metade direita</b>, a oposta. A metade esquerda vai a \(V_{DD}/2 + \Delta V\) (se a célula guarda 1) ou \(V_{DD}/2 - \Delta V\) (se guarda 0). A metade direita continua em \(V_{DD}/2\), porque a dummy está em \(V_{DD}/2\) e não perturba a linha. Isso dá uma referência exata.</p></li>
+      <li><h4>t₃: amplificação (φ<sub>S</sub> sobe)</h4>
+        <figure class="fig-l"><div data-fig="dram-arq" data-st='{"dim":true,"sa":"hot","bl":"hot","br":"hot","chips":[[104,60,"→ V_{DD}","hot"],[456,60,"→ 0","hot"]]}'></div></figure>
+        <p>Com a pequena diferença estabelecida, φ<sub>S</sub> ativa o amplificador sensor, um latch regenerativo. A metade esquerda vai para \(V_{DD}\) (se era 1) ou 0, e a direita para o complemento. O dado sai pela coluna.</p></li>
+      <li><h4>Restauração (refresh), com a word line ainda alta</h4>
+        <figure class="fig-l"><div data-fig="dram-arq" data-st='{"dim":true,"sa":"hot","bl":"hot","cel":"hot","chips":[[104,60,"V_{DD}","hot"],[180,240,"C_S recarrega","hot"]]}'></div></figure>
+        <p>A leitura por partilha de carga destruiu o conteúdo de \(C_S\). Como a word line continua alta enquanto o amplificador leva a linha ao nível completo, \(C_S\) é recarregado com o valor lido. A leitura da DRAM é sempre seguida de reescrita.</p></li>
+      <li><h4>t₄–t₆: fechamento</h4>
+        <p>A word line e φ<sub>D</sub> descem e a célula fica isolada com o dado restaurado (t₄). Depois φ<sub>S</sub> desliga (t₅). Por fim φ<sub>P1</sub> e φ<sub>P2</sub> voltam a 1 e preparam o próximo ciclo (t₆): as metades se equalizam em \(V_{DD}/2\) e as dummies voltam a \(V_{DD}/2\).</p></li>
+    </ol>
+    <figure class="fig-l"><div data-fig="dram-tempo"></div><figcaption>Perfis temporais para a leitura de um «1» na célula tracejada (metade esquerda). Linha cheia: B<sub>k</sub> esquerda. Tracejado: B<sub>k</sub> direita (referência). Para um «0», a linha esquerda desce ΔV e depois vai a 0, enquanto a direita vai a \(V_{DD}\).</figcaption></figure>
+    <div class="resp"><span class="rt">Sequência para decorar</span><p>Pré-carga (φ<sub>P1</sub>, φ<sub>P2</sub>) → solta a pré-carga → WL e dummy oposta sobem (±ΔV contra \(V_{DD}/2\)) → φ<sub>S</sub> amplifica até 0/\(V_{DD}\) e reescreve \(C_S\) → WL e φ<sub>D</sub> descem → φ<sub>S</sub> desce → nova pré-carga.</p></div>
+
+    <div class="prova-nota"><span class="rt">Na prova fotografada <span class="nota">0,5 / 2,0</span></span>
+      <ul>
+        <li class="err">Faltaram os <strong>perfis temporais</strong> pedidos explicitamente. Provavelmente é aí que estava a maior parte do valor.</li>
+        <li class="ok">A pré-carga das dummies (P2) e das metades de B<sub>k</sub> em \(V_{DD}/2\) (P1) estava certa.</li>
+        <li class="err">A ordem ficou invertida. Escreveu que o amplificador é ligado e <em>depois</em> o transistor da célula conduz. Na verdade, a word line sobe primeiro (gerando ΔV) e só então φ<sub>S</sub> amplifica.</li>
+        <li class="err">«A word line fica carregada com o seu valor» confunde as linhas. Quem recebe o valor é a <em>linha de bit</em>. A word line só comanda a porta do transistor. Também faltaram a referência pela dummy da metade oposta e a restauração de \(C_S\).</li>
+      </ul></div>
+  </details>
+</article>
+
+</main>
+
+<footer class="wrap">
+  <p>Fontes: PSI3024 — Terceira Lista Adicional Preparatória 2025 e seu gabarito; P3 de 2025 (resolução manuscrita corrigida). Figuras redesenhadas. Contas conferidas numericamente.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+"use strict";
+/* ---------- rótulos: "Q_{NA}" subscrito, "~A" barra ---------- */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function lab(s){
+  s=String(s);let o='',i=0;
+  const grab=()=>{if(s[i]==='{'){const j=s.indexOf('}',i);const t=s.slice(i+1,j);i=j+1;return t;}return s[i++];};
+  while(i<s.length){
+    const c=s[i];
+    if(c==='_'){i++;const t=grab();o+=`<tspan class="sub" dy="4">${lab(t)}</tspan><tspan dy="-4">\u200b</tspan>`;continue;}
+    if(c==='~'){i++;const t=grab();o+=`<tspan class="ovl">${esc(t)}</tspan>`;continue;}
+    o+=esc(c);i++;
+  }
+  return o;
+}
+
+/* ---------- esquemáticos ---------- */
+/* estado das figuras: cada peça recebe "hot" (conduz / em foco), "off" (cortado) ou "dim" (fora de foco) */
+const K=st=>x=>(st[x]||(st.dim?'dim':''));
+const any=(...v)=>v.includes('hot')?'hot':(v.every(x=>x==='off')?'off':(v.every(x=>x==='dim')?'dim':''));
+class Sch{
+  constructor(w,h){this.w=w;this.h=h;this.p=[];this.top=[];}
+  line(pts,c){this.p.push(`<polyline class="w ${c||''}" points="${pts.map(q=>q.join(',')).join(' ')}"/>`);return this;}
+  dot(x,y,c){this.p.push(`<circle class="dot ${c||''}" cx="${x}" cy="${y}" r="3"/>`);return this;}
+  text(x,y,s,o={}){this.p.push(`<text x="${x}" y="${y}" text-anchor="${o.a||'start'}" class="${o.c||'lbl'}">${lab(s)}</text>`);return this;}
+  vdd(x,y,s,c){this.line([[x-11,y],[x+11,y]],c);this.text(x,y-6,s||'V_{DD}',{a:'middle'});return this;}
+  vddDown(x,y,s,c){this.line([[x-11,y],[x+11,y]],c);this.text(x,y+17,s||'V_{DD}',{a:'middle'});return this;}
+  gnd(x,y,c){this.p.push(`<path class="w ${c||''}" d="M${x-11} ${y}H${x+11}M${x-7} ${y+4}H${x+7}M${x-3} ${y+8}H${x+3}"/>`);return this;}
+  cap(x,y,c){this.p.push(`<path class="w ${c||''}" d="M${x-13} ${y}H${x+13}M${x-13} ${y+8}H${x+13}"/>`);return y+8;}
+  arrow(x1,y1,x2,y2){
+    const a=Math.atan2(y2-y1,x2-x1),h=7;
+    const p1=[x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)],p2=[x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)];
+    this.p.push(`<path class="cur" d="M${x1} ${y1}L${x2} ${y2}"/><path class="curh" d="M${x2} ${y2}L${p1[0]} ${p1[1]}L${p2[0]} ${p2[1]}Z"/>`);return this;}
+  raw(s){this.p.push(s);return this;}
+  /* etiqueta de tensão de nó (fica por cima dos fios) */
+  chip(x,y,s,k){const n=String(s).replace(/[_~{}]/g,'').length;const w=Math.round(n*6.5+12);
+    this.top.push(`<g class="chip ${k||''}"><rect x="${x}" y="${y-13}" width="${w}" height="18" rx="4"/><text x="${x+6}" y="${y}">${lab(s)}</text></g>`);return this;}
+  /* letra de terminal: G, D ou S */
+  tag(x,y,s,a){this.top.push(`<text class="tag" x="${x}" y="${y}" text-anchor="${a||'middle'}">${s}</text>`);return this;}
+  deco(st){(st.chips||[]).forEach(c=>this.chip(...c));(Array.isArray(st.tags)?st.tags:[]).forEach(t=>this.tag(...t));
+    (st.arrows||[]).forEach(a=>{this.arrow(a[0],a[1],a[2],a[3]);if(a[4])this.text(a[5],a[6],a[4],{a:'middle',c:'acc'});});return this;}
+  mos(type,x,y,o={}){
+    const r=o.rot||0,f=o.flip?-1:1,cc=o.c||(o.hl?'hl':''),cls='w '+cc,tc=(cc==='off'||cc==='dim')?' '+cc:'';
+    const body='M0 -24V-10H-12M0 24V10H-12M-12 -15V15M-18 -12V12';
+    const gate=type==='p'?`<circle class="${cls}" cx="-22" cy="0" r="4"/><path class="${cls}" d="M-26 0H-34"/>`:`<path class="${cls}" d="M-18 0H-34"/>`;
+    this.p.push(`<g transform="translate(${x} ${y}) rotate(${r}) scale(${f} 1)"><path class="${cls}" d="${body}"/>${gate}</g>`);
+    const rad=r*Math.PI/180,c=Math.round(Math.cos(rad)*1e6)/1e6,s=Math.round(Math.sin(rad)*1e6)/1e6;
+    const T=(px,py)=>{px*=f;return[x+px*c-py*s,y+px*s+py*c];};
+    const t={top:T(0,-24),bot:T(0,24),g:T(-34,0)};
+    const dx=t.g[0]-x,dy=t.g[1]-y;
+    const side=Math.abs(dx)>Math.abs(dy)?(dx<0?'l':'r'):(dy<0?'t':'b');
+    if(o.g!=null){const[gx,gy]=t.g;const P={l:[gx-5,gy+5,'end'],r:[gx+5,gy+5,'start'],t:[gx,gy-7,'middle'],b:[gx,gy+17,'middle']}[side];this.text(P[0],P[1],o.g,{a:P[2],c:'lbl in'+tc});}
+    if(o.n){const P={l:[x+7,y+4,'start'],r:[x-7,y+4,'end'],t:[x,y+20,'middle'],b:[x,y-12,'middle']}[side];
+      this.text(P[0],P[1],o.n,{a:P[2],c:'nm'+tc});
+      if(o.sz)this.text(P[0],P[1]+14,o.sz,{a:P[2],c:'sz'+tc});}
+    return t;
+  }
+  svg(){return `<svg viewBox="0 0 ${this.w} ${this.h}" role="img">${this.p.join('')}${this.top.join('')}</svg>`;}
+}
+
+/* ---------- gráficos ---------- */
+function plot(o){
+  const W=o.w||440,H=o.h||250,L=o.L||58,R=o.R||30,T=22,B=42;
+  const X=x=>L+x/o.x1*(W-L-R),Y=y=>H-B-y/o.y1*(H-T-B);
+  const p=[];
+  (o.g||[]).forEach(([x,y,m])=>{m=m||'vh';
+    if(m.includes('v'))p.push(`<path class="gd" d="M${X(x)} ${Y(0)}V${Y(y)}"/>`);
+    if(m.includes('h'))p.push(`<path class="gd" d="M${X(0)} ${Y(y)}H${X(x)}"/>`);});
+  p.push(`<path class="ax" d="M${X(0)} ${T-8}V${Y(0)}H${W-10}"/>`);
+  p.push(`<path class="axh" d="M${X(0)-4} ${T-4}L${X(0)} ${T-12}L${X(0)+4} ${T-4}Z M${W-12} ${Y(0)-4}L${W-4} ${Y(0)}L${W-12} ${Y(0)+4}Z"/>`);
+  (o.xt||[]).forEach(([v,l])=>{p.push(`<path class="ax" d="M${X(v)} ${Y(0)}v5"/><text class="tk" x="${X(v)}" y="${Y(0)+18}" text-anchor="middle">${lab(l)}</text>`);});
+  (o.yt||[]).forEach(([v,l])=>{p.push(`<path class="ax" d="M${X(0)} ${Y(v)}h-5"/><text class="tk" x="${X(0)-8}" y="${Y(v)+4}" text-anchor="end">${lab(l)}</text>`);});
+  (o.c||[]).forEach(c=>{const n=c.n||600,a=c.a||0,b=(c.b==null?o.x1:c.b);const q=[];
+    if(c.pts){c.pts.forEach(([x,y])=>q.push(X(x).toFixed(1)+','+Y(y).toFixed(1)));}
+    else for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;q.push(X(x).toFixed(1)+','+Y(c.f(x)).toFixed(1));}
+    p.push(`<polyline class="${c.cls||'cv'}" points="${q.join(' ')}"/>`);});
+  (o.t||[]).forEach(([x,y,s,a])=>p.push(`<text class="nt" x="${X(x)}" y="${Y(y)}" text-anchor="${a||'start'}">${lab(s)}</text>`));
+  (o.p||[]).forEach(([x,y,l,dx,dy,a])=>{p.push(`<circle class="pt" cx="${X(x)}" cy="${Y(y)}" r="3.6"/>`);
+    if(l)p.push(`<text class="pl" x="${X(x)+(dx==null?7:dx)}" y="${Y(y)+(dy==null?-7:dy)}" text-anchor="${a||'start'}">${lab(l)}</text>`);});
+  if(o.xl)p.push(`<text class="axl" x="${W-6}" y="${Y(0)+34}" text-anchor="end">${lab(o.xl)}</text>`);
+  if(o.yl)p.push(`<text class="axl" x="${X(0)+10}" y="${T-2}">${lab(o.yl)}</text>`);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img">${p.join('')}</svg>`;
+}
+function ids(k,vgs,vds,vt){if(vgs<=vt)return 0;const v=vgs-vt;return vds>=v?0.5*k*v*v:k*(v*vds-vds*vds/2);}
+function vtc(kn,kp,vdd,vt,vi){let lo=0,hi=vdd;for(let i=0;i<60;i++){const vo=(lo+hi)/2;const f=ids(kp,vdd-vi,vdd-vo,vt)-ids(kn,vi,vo,vt);if(f>0)lo=vo;else hi=vo;}return(lo+hi)/2;}
+function vtcPts(kn,kp,vdd,vt,vm){const q=[];for(let i=0;i<=500;i++){const x=vdd*i/500;if(Math.abs(x-vm)<0.012)continue;q.push([x,vtc(kn,kp,vdd,vt,x)]);}
+  q.push([vm,vm+vt],[vm,vm-vt]);q.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);return q;}
+
+/* ---------- figuras ---------- */
+const F={};
+
+function inv(cl,cur,st={}){const S=new Sch(260,240),k=K(st);
+  const p=k('qp'),n=k('qn'),o=k('o'),c=k('cap');if(st.cur!==undefined)cur=st.cur;
+  S.vdd(130,22,null,p);S.line([[130,22],[130,46]],p);
+  S.mos('p',130,70,{n:'Q_P',c:p});S.mos('n',130,150,{n:'Q_N',c:n});
+  S.line([[130,94],[130,110]],p);S.line([[130,110],[130,126]],n);
+  S.line([[130,110],[195,110]],o);S.line([[195,110],[230,110]]);S.dot(130,110);S.dot(195,110);S.text(236,114,'v_O');
+  S.line([[96,70],[70,70],[70,150],[96,150]]);S.line([[30,110],[70,110]]);S.dot(70,110);S.text(26,114,st.xin||'v_I',{a:'end'});
+  S.line([[130,174],[130,200]],n);S.gnd(130,200,n);
+  S.line([[195,110],[195,150]],c);S.cap(195,150,c);S.line([[195,158],[195,200]],c);S.gnd(195,200,c);S.text(212,160,cl);
+  if(cur){S.arrow(142,88,142,104);S.text(147,100,'i_{DP}',{c:'nm'});if(cur!=='p'){S.arrow(142,116,142,132);S.text(147,128,'i_{DN}',{c:'nm'});}}
+  return S.deco(st).svg();}
+F.inv=(st={})=>inv('C','p',Object.assign({xin:'v_E'},st));F['inv-prova']=(st={})=>inv('C',true,st);
+
+F['vtc-l1']=()=>plot({x1:5.6,y1:5.8,xt:[[1,'1'],[3,'3'],[4,'4'],[5,'5']],yt:[[2,'2'],[4,'4'],[5,'5']],
+  g:[[1,5,'v'],[3,4],[3,2,'h'],[4,0.01,'v']],
+  c:[{pts:vtcPts(200e-6,800e-6,5,1,3)}],
+  p:[[1,5,'(1; 5)',6,-8],[3,4,'(3; 4)',8,-4],[3,2,'(3; 2)',8,12],[4,0,'(4; 0)',6,-8]],
+  t:[[1.15,3.4,'Q_N sat.'],[1.15,2.85,'Q_P triodo'],[3.85,1.55,'Q_P sat.'],[3.85,1.05,'Q_N triodo']],
+  xl:'v_E (V)',yl:'v_O (V)'});
+
+F['id-l1']=()=>plot({x1:5.6,y1:470,L:66,xt:[[1,'1'],[3,'3'],[4,'4'],[5,'5']],yt:[[400,'400 µA']],
+  g:[[3,400]],
+  c:[{f:v=>v<1?0:v<3?100*(v-1)**2:v<4?400*(4-v)**2:0,a:0,b:5.2},{pts:[[1,0],[3,400],[4,0]],cls:'cv2'}],
+  p:[[3,400,'i_{Dmáx} = 400 µA',8,-4]],t:[[1.65,190,'Q_N sat.','end'],[3.5,250,'Q_P sat.']],
+  xl:'v_E (V)',yl:'i_D (µA)'});
+
+F['vtc-p1']=()=>plot({x1:7.7,y1:8,xt:[[1,'1'],[3,'3'],[6,'6'],[7,'7']],yt:[[2,'2'],[4,'4'],[7,'7']],
+  g:[[1,7,'v'],[3,4],[3,2,'h'],[6,0.01,'v']],
+  c:[{pts:vtcPts(9e-3,4e-3,7,1,3)}],
+  p:[[1,7,'(1; 7)',6,-8],[3,4,'(3; 4)',8,-4],[3,2,'(3; 2)',8,12],[6,0,'(6; 0)',6,-8]],
+  t:[[1.2,3.4,'Q_N sat.'],[1.2,2.85,'Q_P triodo'],[4.2,1.3,'Q_P sat.'],[4.2,0.75,'Q_N triodo']],
+  xl:'v_I (V)',yl:'v_O (V)'});
+
+F['id-p1']=()=>plot({x1:7.7,y1:21,L:62,xt:[[1,'1'],[3,'3'],[6,'6'],[7,'7']],yt:[[18,'18 mA']],
+  g:[[3,18]],
+  c:[{f:v=>v<1?0:v<3?4.5*(v-1)**2:v<6?2*(6-v)**2:0,a:0,b:7.2},{pts:[[1,0],[3,18],[6,0]],cls:'cv2'}],
+  p:[[3,18,'i_{Dmáx} = 18 mA',8,-4]],t:[[1.7,8,'Q_N sat.','end'],[4.6,10,'Q_P sat.']],
+  xl:'v_I (V)',yl:'i_D (mA)'});
+
+/* rede pull-down de Y = ~(A(B+CD)); chaves de estado: na, nb, nc, nd; st.in = {A:1,...} mostra os valores nas portas */
+function pdnABCD(S,xc,yY,sz,st={}){const k=K(st),g=x=>st.in?`${x} = ${st.in[x]}`:x;
+  const na=k('na'),nb=k('nb'),nc=k('nc'),nd=k('nd'),ncd=any(nc,nd);
+  S.line([[xc,yY],[xc,yY+16]],na);
+  S.mos('n',xc,yY+40,{g:g('A'),n:'Q_{NA}',sz:sz&&'2n',c:na});
+  S.line([[xc,yY+64],[xc,yY+80]],na);
+  S.line([[xc,yY+80],[xc-80,yY+80],[xc-80,yY+96]],nb);S.line([[xc,yY+80],[xc+80,yY+80],[xc+80,yY+96]],ncd);S.dot(xc,yY+80);
+  S.mos('n',xc-80,yY+120,{g:g('B'),n:'Q_{NB}',sz:sz&&'2n',c:nb});
+  S.mos('n',xc+80,yY+120,{g:g('C'),n:'Q_{NC}',sz:sz&&'4n',c:nc});
+  S.line([[xc+80,yY+144],[xc+80,yY+156]],ncd);
+  S.mos('n',xc+80,yY+180,{g:g('D'),n:'Q_{ND}',sz:sz&&'4n',c:nd});
+  S.line([[xc-80,yY+144],[xc-80,yY+214]],nb);S.gnd(xc-80,yY+214,nb);
+  S.line([[xc+80,yY+204],[xc+80,yY+214]],nd);S.gnd(xc+80,yY+214,nd);
+}
+function abcd(sz,st={}){const S=new Sch(410,440),k=K(st),g=x=>st.in?`${x} = ${st.in[x]}`:x;
+  const pa=k('pa'),pb=k('pb'),pc=k('pc'),pd=k('pd'),pcd=any(pc,pd);
+  S.line([[110,26],[270,26]],any(pa,pb));S.text(190,18,'V_{DD}',{a:'middle'});
+  S.line([[110,26],[110,46]],pa);S.line([[270,26],[270,46]],pb);
+  S.mos('p',110,70,{g:g('A'),n:'Q_{PA}',sz:sz&&'p',c:pa});
+  S.mos('p',270,70,{g:g('B'),n:'Q_{PB}',sz:sz&&'2p',c:pb});
+  S.line([[270,94],[270,110]],pb);S.line([[270,110],[220,110],[220,126]],pc);S.line([[270,110],[320,110],[320,126]],pd);S.dot(270,110);
+  S.mos('p',220,150,{g:g('C'),n:'Q_{PC}',sz:sz&&'2p',c:pc});S.mos('p',320,150,{g:g('D'),n:'Q_{PD}',sz:sz&&'2p',c:pd});
+  S.line([[220,174],[220,190],[270,190]],pc);S.line([[320,174],[320,190],[270,190]],pd);S.line([[270,190],[270,210]],pcd);S.dot(270,190);
+  S.line([[110,94],[110,210],[190,210]],pa);S.line([[190,210],[270,210]],any(pcd,k('yr')));S.line([[270,210],[372,210]],k('y'));
+  S.dot(270,210);S.dot(190,210);S.text(378,214,'Y');
+  pdnABCD(S,190,210,sz,st);return S.deco(st).svg();}
+F.abcd=(st={})=>abcd(false,st);F['abcd-sz']=(st={})=>abcd(true,st);
+
+F['pseudo-inv']=(st={})=>{const S=new Sch(270,230),k=K(st),p=k('qp'),n=k('qn');
+  S.vdd(140,22,null,p);S.line([[140,22],[140,40]],p);
+  S.mos('p',140,64,{n:'Q_P',sz:st.szp||'(W/L)_p = ?',c:p});S.line([[106,64],[80,64],[80,84]]);S.gnd(80,84);
+  S.line([[140,88],[140,104]],p);S.line([[140,104],[140,120]],n);S.line([[140,104],[230,104]]);S.dot(140,104);S.text(236,108,'v_O');
+  S.mos('n',140,144,{g:'v_I',n:'Q_N',sz:'1,5',c:n});
+  S.line([[140,168],[140,190]],n);S.gnd(140,190,n);
+  return S.deco(st).svg();};
+
+F['pseudo-abcd']=(st={})=>{const S=new Sch(330,370),k=K(st),p=k('qp');
+  S.vdd(190,22,null,p);S.line([[190,22],[190,46]],p);
+  S.mos('p',190,70,{n:'Q_P',c:p});S.line([[156,70],[130,70],[130,88]]);S.gnd(130,88);
+  S.line([[190,94],[190,130]],p);S.line([[190,130],[290,130]],k('y'));S.dot(190,130);S.text(296,134,'Y');
+  pdnABCD(S,190,130,false,st);return S.deco(st).svg();};
+
+/* Figura 2: ta, tb = transistores do caminho horizontal; ba, bb = transistores de baixo */
+function fig2(v,sw,st={}){const S=new Sch(370,200),k=K(st),g=x=>st.in?`${x} = ${st.in[x]}`:x;
+  const Tt=sw?'n':'p',Bt=sw?'p':'n';
+  if(!sw){S.vdd(30,42);S.line([[30,42],[30,70],[66,70]]);}else{S.line([[66,70],[30,70],[30,92]]);S.gnd(30,92);}
+  S.mos(Tt,90,70,{rot:90,g:g('A'),c:k('ta')});S.line([[114,70],[186,70]]);S.text(150,62,'X',{a:'middle'});
+  S.mos(Tt,210,70,{rot:90,g:g('B'),c:k('tb')});
+  const xA=v==='a'?150:250,xB=v==='a'?272:330;
+  S.line([[234,70],[344,70]]);S.text(350,74,'Y');
+  [[xA,'A','ba'],[xB,'B','bb']].forEach(([x,gn,key])=>{const c=k(key);S.line([[x,70],[x,106]],c);S.dot(x,70);S.mos(Bt,x,130,{g:g(gn),c});
+    if(!sw){S.line([[x,154],[x,166]],c);S.gnd(x,166,c);}else{S.line([[x,154],[x,168]],c);S.vddDown(x,168,null,c);}});
+  return S.deco(st).svg();}
+F.f2a=(st={})=>fig2('a',false,st);F.f2b=(st={})=>fig2('b',false,st);F['f2a-sw']=(st={})=>fig2('a',true,st);F['f2b-sw']=(st={})=>fig2('b',true,st);
+
+/* porta dinâmica genérica; st.ph = "pre" (pré-carga) ou "aval" (avaliação) */
+function dyn(kind,st={}){const xc=110;let yb;const S=new Sch(230,10),k=K(st);
+  const ph=st.ph||'',p=st.qp||(ph==='pre'?'hot':ph==='aval'?'off':k('qp')),e=st.qe||(ph==='pre'?'off':ph==='aval'?'hot':k('qe')),n=k('pdn');
+  S.vdd(xc,22,null,p);S.line([[xc,22],[xc,36]],p);S.mos('p',xc,60,{g:'φ',n:'Q_p',c:p});
+  S.line([[xc,84],[xc,100]],p);S.line([[xc,100],[xc+78,100]],k('y'));S.dot(xc,100);S.text(xc+84,104,'Y');
+  if(kind==='inv'){S.line([[xc,100],[xc,116]],n);S.mos('n',xc,140,{g:'A',c:n});yb=164;}
+  if(kind==='nand'){S.line([[xc,100],[xc,116]],n);S.mos('n',xc,140,{g:'A',c:n});S.line([[xc,164],[xc,176]],n);S.mos('n',xc,200,{g:'B',c:n});yb=224;}
+  if(kind==='nor'){S.line([[xc,100],[xc,112]],n);S.line([[xc-45,116],[xc-45,112],[xc+45,112],[xc+45,116]],n);S.dot(xc,112);
+    S.mos('n',xc-45,140,{g:'A',c:n});S.mos('n',xc+45,140,{g:'B',c:n});S.line([[xc-45,164],[xc-45,176],[xc+45,176],[xc+45,164]],n);S.dot(xc,176);yb=176;}
+  if(kind==='aoi'){S.line([[xc,100],[xc,112]],n);S.line([[xc-45,116],[xc-45,112],[xc+45,112],[xc+45,116]],n);S.dot(xc,112);
+    S.mos('n',xc-45,140,{g:'A',c:n});S.mos('n',xc+45,140,{g:'C',c:n});S.line([[xc-45,164],[xc-45,176]],n);S.line([[xc+45,164],[xc+45,176]],n);
+    S.mos('n',xc-45,200,{g:'B',c:n});S.mos('n',xc+45,200,{g:'D',c:n});S.line([[xc-45,224],[xc-45,236],[xc+45,236],[xc+45,224]],n);S.dot(xc,236);yb=236;}
+  S.line([[xc,yb],[xc,yb+16]],e);S.mos('n',xc,yb+40,{g:'φ',n:'Q_e',c:e});S.line([[xc,yb+64],[xc,yb+76]],e);S.gnd(xc,yb+76,e);
+  S.h=yb+92;return S.deco(st).svg();}
+F['dyn-inv']=(st={})=>dyn('inv',st);F['dyn-nand']=(st={})=>dyn('nand',st);F['dyn-nor']=(st={})=>dyn('nor',st);F['dyn-aoi']=(st={})=>dyn('aoi',st);
+
+F['l8-ip']=()=>{const k=75;const f=v=>{const vsd=3-v;return vsd>=2.2?0.5*k*2.2*2.2:k*(2.2*vsd-vsd*vsd/2);};
+  return plot({x1:3.3,y1:215,L:70,xt:[[0.3,'0,3'],[0.8,'0,8'],[2.7,'2,7'],[3,'3']],yt:[[181.5,'181,5'],[113.8,'113,8'],[46.1,'46,1']],
+  g:[[0.3,181.5],[2.7,46.1],[0.8,181.5,'v'],[3,113.8,'h']],c:[{f,a:0,b:3}],
+  p:[[0.3,181.5,'sat.',8,-8],[2.7,46.1,'triodo',8,-8]],t:[[1.05,125,'I_{av} ≈ 114 µA']],
+  xl:'v_Y (V)',yl:'i_{DP} (µA)'});};
+
+/* SRAM 6T; p5 = caminho de I5 (~B, Q5, ~Q, Q1, terra); p6 = caminho de I6 (VDD, Q4, Q, Q6, B); q1..q6 destacam um transistor */
+function sram(cur,st={}){const S=new Sch(540,300),k=K(st);
+  const xL=30,xR=510,a=190,b=350,wl=46;
+  const p5=k('p5'),p6=k('p6'),q=x=>st[x]||((x==='q1'||x==='q5')&&st.p5?p5:(x==='q4'||x==='q6')&&st.p6?p6:k(x));
+  S.line([[xL,30],[xL,152]],k('bl0'));S.line([[xL,152],[xL,236]],p5);S.line([[xR,30],[xR,168]],k('bl0'));S.line([[xR,168],[xR,236]],p6);
+  S.text(xL,22,'~B',{a:'middle'});S.text(xR,22,'B',{a:'middle'});
+  S.cap(xL,236,p5);S.line([[xL,244],[xL,262]],p5);S.gnd(xL,262,p5);S.text(xL+18,246,'C_{~B}');
+  S.cap(xR,236,p6);S.line([[xR,244],[xR,262]],p6);S.gnd(xR,262,p6);S.text(xR-18,246,'C_B',{a:'end'});
+  S.line([[14,wl],[526,wl]],k('wl'));S.text(270,wl-7,cur?'W = V_{DD} = 4,8 V':'W (word line)',{a:'middle'});
+  S.text(270,74,'V_{DD}',{a:'middle'});S.line([[a,80],[270,80]],q('q2'));S.line([[270,80],[b,80]],q('q4'));
+  S.line([[a,80],[a,96]],q('q2'));S.line([[b,80],[b,96]],q('q4'));
+  S.mos('p',a,120,{flip:true,n:'Q_2',c:q('q2')});S.mos('n',a,200,{flip:true,n:'Q_1',c:q('q1')});
+  S.mos('p',b,120,{n:'Q_4',c:q('q4')});S.mos('n',b,200,{n:'Q_3',c:q('q3')});
+  S.line([[a,144],[a,152]],q('q2'));S.line([[a,152],[a,176]],q('q1'));
+  S.line([[b,144],[b,168]],q('q4'));S.line([[b,168],[b,176]],q('q3'));
+  S.line([[a,224],[a,240]],q('q1'));S.gnd(a,240,q('q1'));S.line([[b,224],[b,240]],q('q3'));S.gnd(b,240,q('q3'));
+  S.line([[a+34,120],[a+34,200]],k('gl'));S.line([[b-34,120],[b-34,200]],k('gr'));
+  S.line([[xL,152],[86,152]],p5);S.mos('n',110,152,{rot:90,n:'Q_5',c:q('q5')});S.line([[110,118],[110,wl]],k('wl'));S.dot(110,wl);
+  S.line([[134,152],[a,152]],p5);S.line([[a,152],[b-34,152]],k('nq'));S.dot(a,152);S.dot(b-34,152);S.dot(xL,152);
+  S.line([[a+34,168],[b,168]],k('nqq'));S.line([[b,168],[406,168]],p6);S.mos('n',430,168,{rot:90,n:'Q_6',c:q('q6')});S.line([[430,134],[430,wl]],k('wl'));S.dot(430,wl);
+  S.line([[454,168],[xR,168]],p6);S.dot(b,168);S.dot(a+34,168);S.dot(xR,168);
+  S.text(160,144,'~Q',{a:'middle'});S.text(374,160,'Q',{a:'middle'});
+  if(cur){
+    S.text(152,172,'1,0 V',{a:'middle',c:'acc'});S.text(374,186,'3,8 V',{a:'middle',c:'acc'});
+    S.text(xL+6,110,'2,4 V',{c:'acc'});S.text(xR-6,110,'2,4 V',{a:'end',c:'acc'});
+    if(st.cur!==false){S.arrow(42,140,78,140);S.text(60,133,'I_5',{a:'middle',c:'acc'});
+    S.arrow(462,156,500,156);S.text(481,149,'I_6',{a:'middle',c:'acc'});}
+  }
+  return S.deco(st).svg();}
+F.sram=(st={})=>sram(false,st);F['sram-i']=(st={})=>sram(true,st);
+
+/* porta dinâmica da prova; chaves: qp, a, bc, y, ve, qe */
+F['dyn-p2']=(st={})=>{const S=new Sch(370,350),k=K(st);const p=k('qp'),a=k('a'),bc=k('bc'),y=k('y'),ve=k('ve'),e=k('qe');
+  S.vdd(170,22,null,p);S.line([[170,22],[170,36]],p);S.mos('p',170,60,{g:'φ',n:'Q_P',sz:'6',c:p});
+  S.line([[170,84],[170,100]],p);S.line([[170,100],[170,112]],y);S.line([[170,100],[330,100]],y);S.dot(170,100,y);S.text(336,104,'Y');
+  S.line([[290,100],[290,140]],y);S.dot(290,100,y);S.cap(290,140,y);S.line([[290,148],[290,172]],y);S.gnd(290,172,y);S.text(306,150,'C_L');
+  S.line([[170,112],[110,112],[110,152]],a);S.line([[170,112],[230,112],[230,116]],bc);S.dot(170,112,y);
+  S.mos('n',110,176,{g:'A',n:'Q_A',sz:'6',c:a});
+  S.mos('n',230,140,{g:'B',n:'Q_B',sz:'12',c:bc});S.line([[230,164],[230,176]],bc);S.mos('n',230,200,{g:'C',n:'Q_C',sz:'12',c:bc});
+  S.line([[110,200],[110,252],[170,252]],a);S.line([[230,224],[230,252],[170,252]],bc);S.dot(170,252,ve);S.text(178,246,'V_r');
+  S.line([[170,252],[170,268]],ve);S.mos('n',170,292,{g:'φ',n:'Q_e',sz:st.sze||'?',c:e});S.line([[170,316],[170,328]],e);S.gnd(170,328,e);
+  return S.deco(st).svg();};
+
+/* prova Q2: caminho da rede trocado por um transistor equivalente, empilhado sobre Qe; st.f = "eq" | "qe" */
+F['p2-pilha']=(st={})=>{const S=new Sch(420,272);const f=st.f||'';
+  const q=f==='qe'?'dim':(f==='eq'?'hot':''),e=f==='eq'?'dim':(f==='qe'?'hot':''),body=st.body;
+  S.line([[200,30],[200,66]],q);S.line([[200,30],[380,30],[380,56]],q);S.dot(200,30,q);S.text(190,34,'Y',{a:'end'});
+  S.cap(380,56,q);S.line([[380,64],[380,84]],q);S.gnd(380,84,q);S.text(396,66,'C_L');
+  S.mos('n',200,90,{c:q});S.line([[166,90],[124,90]],q);
+  S.line([[200,114],[200,166]]);S.dot(200,140);
+  S.mos('n',200,190,{c:e});S.line([[166,190],[124,190]],e);
+  S.line([[200,214],[200,226]],e);S.gnd(200,226,e);
+  const lx=body?258:214,tq=q==='dim'?' dim':'',te=e==='dim'?' dim':'';
+  S.text(lx,88,'PDN equivalente',{c:'lbl'+tq});S.text(lx,104,st.eqSub||'W/L = 6 · V_t = 2 V',{c:'nm'+tq});
+  S.text(lx,188,'Q_e',{c:'lbl'+te});S.text(lx,204,st.qeSub||'W/L = ? · V_t = 1 V',{c:'nm'+te});
+  if(body){const b=st.bodyHot?'hot':'';S.line([[188,90],[236,90],[236,100]],b);S.gnd(236,100,b);S.line([[188,190],[236,190],[236,200]],b);S.gnd(236,200,b);}
+  if(st.tags){
+    if(f!=='qe'){S.tag(192,62,'D','end');S.tag(192,124,'S','end');S.tag(146,82,'G');}
+    if(f!=='eq'){S.tag(192,162,'D','end');S.tag(192,222,'S','end');S.tag(146,182,'G');}
+  }
+  S.chip(212,54,st.vY||'Y: 6 V → 3 V',f==='qe'?'dim':'');
+  S.chip(212,146,'V_e = 0,2 V');
+  S.chip(222,250,'terra = 0 V',f==='eq'?'dim':'');
+  S.chip(28,95,'porta: 6 V',f==='qe'?'dim':'');
+  S.chip(28,195,'φ = 6 V',f==='eq'?'dim':'');
+  return S.deco(st).svg();};
+
+/* célula DRAM; chaves: q, cs, bl, wl; st.body desenha o corpo de Q no terra */
+F.dram=(st={})=>{const S=new Sch(360,210),k=K(st),q=k('q'),cs=k('cs'),bl=k('bl'),wl=k('wl'),lb=st.lbl!==false;
+  S.line([[30,40],[330,40]],wl);S.text(30,32,'word line');
+  S.line([[280,26],[280,150]],bl);S.text(288,74,'bit line');if(lb)S.text(288,98,'V_{DD}/2',{c:'acc'});
+  S.cap(280,150,bl);S.line([[280,158],[280,180]],bl);S.gnd(280,180,bl);S.text(296,160,'C_B');
+  S.mos('n',180,110,{rot:90,n:st.body?null:'Q',c:q});S.line([[180,76],[180,40]],wl);S.dot(180,40);if(lb)S.text(186,62,'V_{DD}',{c:'acc'});
+  S.line([[204,110],[280,110]],q);S.dot(280,110);
+  S.line([[156,110],[100,110],[100,140]],cs);S.cap(100,140,cs);S.line([[100,148],[100,180]],cs);S.gnd(100,180,cs);
+  S.text(118,150,'C_S');if(lb)S.text(86,128,'V_{CS}',{a:'end',c:'acc'});S.dot(100,110);
+  if(st.body){const b=st.bodyHot?'hot':'';S.line([[180,98],[180,124]],b);S.gnd(180,124,b);S.text(200,122,'Q');S.text(194,146,'corpo no terra',{c:'nm'});}
+  return S.deco(st).svg();};
+
+/* arquitetura da leitura DRAM; chaves: bl, br (metades), p1, p2, sa, cel (célula lida), dl, dr (dummies), oc (outras células) */
+F['dram-arq']=(st={})=>{const S=new Sch(660,298),k=K(st);
+  const bl=k('bl'),br=k('br'),p1=k('p1'),p2=k('p2'),sa=k('sa');
+  S.line([[40,90],[285,90]],bl);S.line([[375,90],[620,90]],br);
+  S.raw(`<rect class="box ${sa}" x="285" y="70" width="90" height="40" rx="2"/>`);S.text(330,94,'amp. sensor',{a:'middle',c:'nm'});S.text(330,128,'φ_S',{a:'middle',c:'lbl in'});
+  S.raw(`<rect class="box ${p1}" x="290" y="8" width="80" height="36" rx="2"/>`);S.text(330,23,'equalização',{a:'middle',c:'nm'});S.text(330,37,'e pré-carga',{a:'middle',c:'nm'});
+  S.text(330,61,'φ_{P1}',{a:'middle',c:'lbl in'});
+  S.line([[262,90],[262,26],[290,26]],p1);S.line([[398,90],[398,26],[370,26]],p1);S.dot(262,90);S.dot(398,90);
+  S.raw(`<rect class="box ${p2}" x="290" y="236" width="80" height="36" rx="2"/>`);S.text(330,251,'equalização',{a:'middle',c:'nm'});S.text(330,265,'e pré-carga',{a:'middle',c:'nm'});
+  S.text(330,290,'φ_{P2}',{a:'middle',c:'lbl in'});
+  const cell=(x,g,cl,c)=>{S.line([[x,90],[x,116]],c);S.dot(x,90);S.mos('n',x,140,{g,c});S.line([[x,164],[x,180]],c);S.cap(x,180,c);S.line([[x,188],[x,204]],c);S.gnd(x,204,c);S.text(x+16,192,cl,{c:'nm'});};
+  cell(84,'φ_D','C_D',k('dl'));cell(160,'WL','C_S',k('oc'));cell(236,'WL','C_S',k('cel'));
+  cell(436,'WL','C_S',k('oc'));cell(512,'WL','C_S',k('oc'));cell(596,'φ_D','C_D',k('dr'));
+  S.line([[84,172],[66,172],[66,254],[290,254]],p2);S.dot(84,172);
+  S.line([[596,172],[630,172],[630,254],[370,254]],p2);S.dot(596,172);
+  S.raw(`<rect class="hlbox" x="168" y="98" width="104" height="124" rx="3"/>`);
+  S.text(160,82,'½ B_k (esquerda)',{a:'middle',c:'nm'});S.text(512,82,'½ B_k (direita)',{a:'middle',c:'nm'});
+  S.text(48,84,'dummy',{a:'middle',c:'nm'});S.text(612,84,'dummy',{a:'middle',c:'nm'});
+  return S.deco(st).svg();};
+
+F['dram-tempo']=()=>{const W=660,H=380,x0=150,x1=640,tx=t=>x0+t*(x1-x0)/10,hi=20;
+  const p=[];const marks=[[1.5,'t₁'],[2.5,'t₂'],[4.5,'t₃'],[7.5,'t₄'],[8.5,'t₅'],[9,'t₆']];
+  marks.forEach(([t,l])=>{p.push(`<path class="gd" d="M${tx(t)} 30V346"/><text class="tk" x="${tx(t)}" y="362" text-anchor="middle">${l}</text>`);});
+  p.push(`<text class="ph" x="${tx(0.75)}" y="22" text-anchor="middle">pré-carga</text><text class="ph" x="${tx(3.5)}" y="22" text-anchor="middle">acesso (ΔV)</text><text class="ph" x="${tx(6)}" y="22" text-anchor="middle">amplifica + restaura</text><text class="ph" x="${tx(9.5)}" y="22" text-anchor="middle">pré-carga</text>`);
+  const dig=(y,name,segs)=>{let d=`M${tx(0)} ${segs[0][0]===0?y-hi:y}`;
+    const ev=[];segs.forEach(([a,b])=>{ev.push([a,1],[b,0]);});
+    ev.forEach(([t,v])=>{if(t<=0){return;}if(t>=10)return;const yy=v?y-hi:y;d+=`H${tx(t)-3}L${tx(t)+3} ${yy}`;});
+    d+=`H${tx(10)}`;p.push(`<path class="sig" d="${d}"/><text class="lbl" x="8" y="${y-4}">${lab(name)}</text>`);
+    p.push(`<path class="gd" d="M${tx(0)} ${y}H${tx(10)}" style="stroke-dasharray:1 5"/>`);};
+  dig(64,'φ_{P1}',[[0,1.5],[9,10]]);
+  dig(108,'φ_{P2}',[[0,1.5],[9,10]]);
+  dig(152,'word line',[[2.5,7.5]]);
+  dig(196,'φ_D (dummy dir.)',[[2.5,7.5]]);
+  dig(240,'φ_S',[[4.5,8.5]]);
+  const yV=262,yM=294,y0=326,yP=286;
+  const lp=[[0,yM],[2.5,yM],[2.9,yP],[4.5,yP],[5.3,yV],[9,yV],[9.4,yM],[10,yM]];
+  const rp=[[0,yM],[4.5,yM],[5.3,y0],[9,y0],[9.4,yM],[10,yM]];
+  p.push(`<polyline class="cv" points="${lp.map(([t,y])=>tx(t)+','+y).join(' ')}"/>`);
+  p.push(`<polyline class="cv2" points="${rp.map(([t,y])=>tx(t)+','+y).join(' ')}"/>`);
+  p.push(`<text class="lbl" x="8" y="${yM-8}">${lab('B_k')}</text><text class="nt" x="8" y="${yM+8}">cheia: esq. (célula)</text><text class="nt" x="8" y="${yM+21}">tracejada: dir. (ref.)</text>`);
+  [[yV,'V_{DD}'],[yM,'V_{DD}/2'],[y0,'0']].forEach(([y,l])=>p.push(`<text class="tk" x="${x0-6}" y="${y+4}" text-anchor="end">${lab(l)}</text>`));
+  p.push(`<text class="pl" x="${tx(3.1)}" y="${yP-6}">+ΔV</text>`);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img">${p.join('')}</svg>`;};
+
+/* ROM 8×4; st.sel = índice da palavra lida (destaca a linha e mostra a saída) */
+F.rom=(st={})=>{const sel=st.sel,on=sel!=null;const S=new Sch(560,on?400:380);
+  const cols=[[180,'B_3'],[260,'B_2'],[340,'B_1'],[420,'B_0']];
+  const words=['','1001','0101','1000','0011','0100','0101','1000'];
+  S.line([[180,24],[420,24]]);S.text(300,16,'V_{DD}',{a:'middle'});
+  cols.forEach(([x,l])=>{S.line([[x,24],[x,40]]);S.mos('p',x,64);S.line([[x-34,64],[x-34,74]]);S.gnd(x-34,74);
+    S.line([[x,88],[x,340]]);S.text(x,360,l,{a:'middle',c:'lbl in'});});
+  S.raw(`<rect class="box" x="18" y="104" width="44" height="232" rx="2"/>`);
+  S.raw(`<text class="nm" transform="translate(44 220) rotate(-90)" text-anchor="middle">decodificador de linhas</text>`);
+  for(let i=0;i<8;i++){const y=114+i*31,me=on&&i===sel;S.line([[62,y],[450,y]],me?'hot':(on?'dim':''));S.text(470,y+4,'W_'+i,{c:'lbl'+(on&&!me?' dim':'')});
+    const w=words[i];if(!w){S.text(500,y+4,'livre',{c:'nt'});continue;}
+    S.text(500,y+4,w,{c:'nm'+(on&&!me?' dim':'')});
+    for(let j=0;j<4;j++){if(w[j]==='0'){const x=cols[j][0];S.raw(`<rect class="bit0 ${on&&!me?'dim':''}" x="${x-7}" y="${y-7}" width="14" height="14" rx="2"/>`);}}}
+  if(on){const w=words[sel]||'1111';S.text(100,388,'saída:',{c:'nm'});cols.forEach(([x],j)=>S.chip(x-9,390,w[j],w[j]==='0'?'hot':''));}
+  return S.deco(st).svg();};
+
+/* ---------- montar figuras (data-st = estado em JSON) ---------- */
+document.querySelectorAll('[data-fig]').forEach(el=>{const f=F[el.dataset.fig];if(f){try{const st=el.dataset.st?JSON.parse(el.dataset.st):{};el.innerHTML=f(st);}catch(e){el.textContent='(erro ao desenhar figura)';console.error(e);}}});
+
+/* ---------- comparação de tensões com veredito da região ---------- */
+const fmt=(v,d)=>(Math.round(v*10**d)/10**d).toFixed(d).replace('.',',').replace('-','−');
+const decs=s=>((String(s).split('.')[1])||'').length;
+const pill=r=>`<span class="pill ${r==='saturação'||r==='conduz'?'sat':r==='triodo'?'tri':'cor'}">${r}</span>`;
+document.querySelectorAll('.cmp').forEach(el=>{const d=el.dataset,m=d.m||'reg',u=d.u==null?'V':d.u;
+  const v1=+d.v1,v2=+d.v2,mx=+(d.max||Math.max(v1,v2)*1.15);
+  const f1=fmt(v1,decs(d.v1)),f2=fmt(v2,decs(d.v2));
+  const bar=(l,v,f,c)=>`<div class="bar"><span>${l}</span><div class="tr"><div class="fl ${c}" style="width:${Math.max(1.5,Math.min(100,v/mx*100)).toFixed(1)}%"></div></div><span>${f} ${u}</span></div>`;
+  let vd;
+  if(m==='reg')vd=v1>=v2?`${f1} ≥ ${f2}, então ${pill('saturação')}`:`${f1} &lt; ${f2}, então ${pill('triodo')}`;
+  else vd=v1>v2?`${f1} &gt; ${f2}, então o transistor ${pill('conduz')}`:`${f1} ≤ ${f2}, então o transistor está ${pill('cortado')}`;
+  el.innerHTML=(d.h?`<div class="hd">${d.h}</div>`:'')+bar(d.l1,v1,f1,'')+bar(d.l2,v2,f2,'b')+`<div class="vd">${vd}${d.t?' '+d.t:''}</div>`;});
+
+/* ---------- laboratórios com controle deslizante ---------- */
+const regN=(vgs,vds,vt)=>vgs<=vt?'cortado':vds>=vgs-vt-1e-9?'saturação':'triodo';
+const LAB={
+  inv(el){const d=el.dataset,kn=+d.kn,kp=+d.kp,vdd=+d.vdd,vt=+d.vt,mA=d.u==='mA',x=d.x||'I',f=d.f||'inv-prova';
+    el.innerHTML=`<label>Arraste a entrada: v<sub>${x}</sub> = <b class="o1"></b> V</label><input type="range" min="0" max="${vdd}" step="0.05" value="${d.v0||1.5}" aria-label="tensão de entrada"><div class="lab-g"><div class="lab-f"></div><div class="readout"><div><span>v<sub>O</sub></span><b class="o2"></b></div><div><span>Q<sub>N</sub></span><b class="o3"></b></div><div><span>Q<sub>P</sub></span><b class="o4"></b></div><div><span>i<sub>D</sub></span><b class="o5"></b></div></div></div>${d.note?`<p class="small">${d.note}</p>`:''}`;
+    const r=el.querySelector('input'),q=s=>el.querySelector(s);
+    const up=()=>{const vi=+r.value,vo=vtc(kn,kp,vdd,vt,vi),rn=regN(vi,vo,vt),rp=regN(vdd-vi,vdd-vo,vt),i=ids(kn,vi,vo,vt);
+      q('.o1').textContent=fmt(vi,2);q('.o2').textContent=fmt(vo,2)+' V';q('.o3').innerHTML=pill(rn);q('.o4').innerHTML=pill(rp);
+      q('.o5').textContent=mA?fmt(i*1e3,2)+' mA':fmt(i*1e6,1)+' µA';
+      const cl=z=>z==='cortado'?'off':'hot';
+      q('.lab-f').innerHTML=F[f]({qn:cl(rn),qp:cl(rp),cur:false,chips:[[2,196,`v_${x} = ${fmt(vi,2)} V`],[180,94,`v_O = ${fmt(vo,2)} V`]]});};
+    r.addEventListener('input',up);up();},
+  p2(el){el.innerHTML=`<label>Arraste para ver a descarga: v<sub>Y</sub> = <b class="o1"></b> V</label><input type="range" min="3" max="6" step="0.05" value="6" aria-label="tensão de saída"><div class="readout"><div><span>v<sub>GS</sub> − V<sub>tn</sub></span><b>3,80 V</b></div><div><span>v<sub>DS</sub> = v<sub>Y</sub> − 0,2</span><b class="o2"></b></div><div><span>região</span><b class="o3"></b></div><div><span>i<sub>DN</sub></span><b class="o4"></b></div></div><p class="small">Enquanto v<sub>Y</sub> ≥ 4,0 V o transistor fica saturado e a corrente é constante. Abaixo de 4,0 V ele entra em triodo e a corrente cai um pouco.</p>`;
+    const r=el.querySelector('input'),q=s=>el.querySelector(s);
+    const up=()=>{const y=+r.value,vds=y-0.2,i=ids(1.2e-6,5.8,vds,2);q('.o1').textContent=fmt(y,2);q('.o2').textContent=fmt(vds,2)+' V';q('.o3').innerHTML=pill(regN(5.8,vds,2));q('.o4').textContent=fmt(i*1e6,3)+' µA';};
+    r.addEventListener('input',up);up();},
+  l8(el){el.innerHTML=`<label>Arraste a saída durante a pré-carga: v<sub>Y</sub> = <b class="o1"></b> V</label><input type="range" min="0" max="3" step="0.05" value="0.3" aria-label="tensão de saída"><div class="readout"><div><span>|v<sub>SG</sub>| − |V<sub>tp</sub>|</span><b>2,20 V</b></div><div><span>|v<sub>SD</sub>| = 3 − v<sub>Y</sub></span><b class="o2"></b></div><div><span>região de Q<sub>p</sub></span><b class="o3"></b></div><div><span>i<sub>DP</sub></span><b class="o4"></b></div></div><p class="small">Até v<sub>Y</sub> = 0,8 V o pMOS fica saturado (corrente constante de 181,5 µA). Depois entra em triodo e a corrente cai até zero em v<sub>Y</sub> = 3 V.</p>`;
+    const r=el.querySelector('input'),q=s=>el.querySelector(s);
+    const up=()=>{const y=+r.value,vsd=3-y,i=ids(75e-6,3,vsd,0.8);q('.o1').textContent=fmt(y,2);q('.o2').textContent=fmt(vsd,2)+' V';q('.o3').innerHTML=pill(regN(3,vsd,0.8));q('.o4').textContent=fmt(i*1e6,1)+' µA';};
+    r.addEventListener('input',up);up();},
+  p3(el){el.innerHTML=`<label>Arraste o tempo depois que W sobe: t = <b class="o1"></b> ns</label><input type="range" min="0" max="10" step="0.1" value="0" aria-label="tempo"><div class="readout"><div><span>v<sub>B</sub> (sobe com I<sub>6</sub>)</span><b class="o2"></b></div><div><span>v<sub>B̄</sub> (desce com I<sub>5</sub>)</span><b class="o3"></b></div><div><span>ΔV = v<sub>B</sub> − v<sub>B̄</sub></span><b class="o4"></b></div><div><span>amplificador</span><b class="o5"></b></div></div><p class="small">Cada linha anda 15 mV por nanossegundo (15 µA em 1 pF). Juntas, a diferença cresce 30 mV/ns e chega a 0,2 V em 6,67 ns.</p>`;
+    const r=el.querySelector('input'),q=s=>el.querySelector(s);
+    const up=()=>{const t=+r.value,dv=0.015*t;q('.o1').textContent=fmt(t,1);q('.o2').textContent=fmt(2.4+dv,3)+' V';q('.o3').textContent=fmt(2.4-dv,3)+' V';q('.o4').textContent=fmt(2*dv,3)+' V';
+      q('.o5').innerHTML=2*dv>=0.2-1e-9?pill('conduz').replace('conduz','pode ligar'):'<span class="pill cor">aguardando</span>';};
+    r.addEventListener('input',up);up();}
+};
+document.querySelectorAll('.lab[data-lab]').forEach(el=>{try{LAB[el.dataset.lab](el);}catch(e){console.error(e);}});
+
+/* ---------- legenda das cores nas resoluções que têm figuras destacadas ---------- */
+const LEG='<div class="leg-res"><span><i class="k-hot"></i>conduzindo / em foco</span><span><i class="k-off"></i>cortado</span><span><i class="k-dim"></i>fora de foco</span><span><i class="k-node"></i>tensão de nó</span><span><b class="k-tag">G D S</b> terminais</span></div>';
+document.querySelectorAll('details.res').forEach(d=>{if(d.querySelector('[data-st],.lab[data-lab]'))d.querySelector('summary').insertAdjacentHTML('afterend',LEG);});
+
+const btn=document.getElementById('toggleAll');
+btn.addEventListener('click',()=>{const all=[...document.querySelectorAll('details.res')];const open=!all.every(d=>d.open);
+  all.forEach(d=>d.open=open);btn.textContent=open?'Fechar todas as resoluções':'Abrir todas as resoluções';});
+
+function renderMath(){if(!window.renderMathInElement)return;
+  window.renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}
+if(document.readyState==='complete')renderMath();else window.addEventListener('load',renderMath);
+})();
+</script>
+</body>
+</html>
